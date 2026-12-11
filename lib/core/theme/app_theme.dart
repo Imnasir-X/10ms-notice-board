@@ -49,7 +49,7 @@ abstract final class AppTheme {
           ),
         ],
         readTitle: Color.lerp(AppPalette.ink, Colors.white, 0.3)!,
-        skeleton: AppPalette.ink.withValues(alpha: 0.08),
+        skeleton: AppPalette.ink.withValues(alpha: 0.14),
         errorTint: AppPalette.coral.withValues(alpha: 0.14),
         // Classes: cyan on mist. Exams: deep teal on a stronger cyan tint.
         // General: navy ink on a cool grey made from ink.
@@ -97,7 +97,7 @@ abstract final class AppTheme {
         cardSurface: darkCard,
         cardShadows: const [],
         readTitle: Color.lerp(AppPalette.mist, darkCard, 0.25)!,
-        skeleton: AppPalette.mist.withValues(alpha: 0.10),
+        skeleton: AppPalette.mist.withValues(alpha: 0.16),
         errorTint: AppPalette.coral.withValues(alpha: 0.22),
         classesTone: CategoryTone(
           background: Color.lerp(darkCard, AppPalette.teal, 0.25)!,

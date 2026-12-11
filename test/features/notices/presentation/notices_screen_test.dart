@@ -6,6 +6,7 @@ import 'package:notice_board/features/notices/domain/notice_category.dart';
 import 'package:notice_board/features/notices/domain/notice_failure.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_card.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_skeleton_list.dart';
+import 'package:notice_board/features/notices/presentation/widgets/soft_card.dart';
 
 import '../../../helpers/fake_notice_repository.dart';
 import '../../../helpers/pump_app.dart';
@@ -47,12 +48,30 @@ void main() {
 
     expect(find.byType(NoticeSkeletonList), findsOneWidget);
     expect(find.text('Notices'), findsOneWidget);
-    expect(find.text('Mark all read'), findsNothing);
+    // The header keeps its final shape while loading.
+    expect(
+      find.byKey(const ValueKey('unread-badge-placeholder')),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, 'Mark all read'))
+          .onPressed,
+      isNull,
+    );
+    final chipRow = tester.getTopLeft(find.byType(ChoiceChip).first);
+    final skeletonCard = tester.getRect(find.byType(SoftCard).first);
 
     repository.fetchGate!.complete();
     await settle(tester);
 
     expect(find.byType(NoticeSkeletonList), findsNothing);
+    expect(
+      tester.getTopLeft(find.byType(ChoiceChip).first),
+      chipRow,
+      reason: 'no layout jump when data arrives',
+    );
+    expect(tester.getRect(find.byType(SoftCard).first), skeletonCard);
     expect(find.text('Title n1'), findsOneWidget);
     expect(find.text('2 h ago · Exams'), findsOneWidget);
     expect(find.text('Yesterday · Classes'), findsOneWidget);

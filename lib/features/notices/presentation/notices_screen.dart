@@ -39,6 +39,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
     final notices = ref.watch(noticesControllerProvider);
     final data = notices is AsyncData<NoticesState> ? notices.value : null;
     final hasList = data != null && data.notices.isNotEmpty;
+    // While loading, the header keeps its final shape: a placeholder badge
+    // and a disabled "Mark all read", so nothing jumps when data arrives.
+    final loading = notices is AsyncLoading;
 
     return Scaffold(
       appBar: AppBar(
@@ -53,6 +56,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
             if (hasList) ...[
               SizedBox(width: context.spacing.sm),
               UnreadBadge(count: data.unreadCount),
+            ] else if (loading) ...[
+              SizedBox(width: context.spacing.sm),
+              const UnreadBadge.placeholder(),
             ],
           ],
         ),
@@ -62,7 +68,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
               onPressed: data.unreadCount == 0 || data.markingAll
                   ? null
                   : _markAllRead,
-            ),
+            )
+          else if (loading)
+            const _MarkAllReadButton(onPressed: null),
           IconButton(
             tooltip: 'a11y.settings'.tr(),
             icon: const Icon(Icons.tune),
