@@ -203,15 +203,49 @@ void main() {
     await pumpNoticeApp(tester, repository: repository);
     await settle(tester);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Classes'));
+    final classes = find.widgetWithText(ChoiceChip, 'Classes');
+    await tester.ensureVisible(classes);
+    await settle(tester);
+    await tester.tap(classes);
     await settle(tester);
     expect(card('n2'), findsOneWidget);
     expect(card('n1'), findsNothing);
 
     // Tapping again clears the category.
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Classes'));
+    await tester.tap(classes);
     await settle(tester);
     expect(card('n1'), findsOneWidget);
+  });
+
+  testWidgets('filter chips stay on one line and scroll sideways', (
+    tester,
+  ) async {
+    await pumpNoticeApp(
+      tester,
+      repository: repository,
+      locale: const Locale('bn'),
+      textScale: 1.6,
+    );
+    await settle(tester);
+
+    final chips = find.byType(ChoiceChip);
+    expect(chips, findsNWidgets(5));
+    final tops = {
+      for (final element in chips.evaluate())
+        tester.getTopLeft(find.byWidget(element.widget)).dy,
+    };
+    expect(tops, hasLength(1), reason: 'no chip wraps to a second row');
+
+    await tester.drag(
+      find.byKey(const ValueKey('filter-chips')),
+      const Offset(-300, 0),
+    );
+    await settle(tester);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'সাধারণ'));
+    await settle(tester);
+    expect(card('n3'), findsOneWidget);
+    expect(card('n1'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('pull to refresh keeps a pending save', (tester) async {

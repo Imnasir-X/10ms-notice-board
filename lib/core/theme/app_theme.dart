@@ -81,7 +81,7 @@ abstract final class AppTheme {
         ).copyWith(
           primary: primary,
           onPrimary: AppPalette.ink,
-          primaryContainer: AppPalette.teal.withValues(alpha: 0.25),
+          primaryContainer: Color.lerp(AppPalette.ink, AppPalette.teal, 0.3),
           onPrimaryContainer: AppPalette.mist,
           surface: AppPalette.ink,
           onSurface: AppPalette.mist,
@@ -161,18 +161,20 @@ abstract final class AppTheme {
         backgroundColor: noticeColors.cardSurface,
         surfaceTintColor: Colors.transparent,
       ),
+      // Filled chips: a soft tint when off, solid teal when on, no outline.
       chipTheme: ChipThemeData(
-        shape: stadium.copyWith(
-          side: BorderSide(color: scheme.onSurface.withValues(alpha: 0.35)),
-        ),
+        shape: stadium,
+        side: BorderSide.none,
         showCheckmark: false,
         selectedColor: scheme.primary,
-        backgroundColor: scheme.surface,
-        labelStyle: textTheme.labelLarge?.copyWith(color: scheme.onSurface),
+        backgroundColor: scheme.primaryContainer,
+        labelStyle: textTheme.labelLarge?.copyWith(
+          color: scheme.onPrimaryContainer,
+        ),
         secondaryLabelStyle: textTheme.labelLarge?.copyWith(
           color: scheme.onPrimary,
         ),
-        padding: EdgeInsets.symmetric(horizontal: _spacing.xs),
+        padding: EdgeInsets.symmetric(horizontal: _spacing.sm),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

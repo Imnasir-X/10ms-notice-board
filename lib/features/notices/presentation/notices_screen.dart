@@ -180,17 +180,13 @@ class _NoticeList extends ConsumerWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       slivers: [
         SliverPadding(
-          padding: EdgeInsets.fromLTRB(
-            spacing.lg,
-            spacing.xs,
-            spacing.lg,
-            spacing.md,
-          ),
+          padding: EdgeInsets.only(top: spacing.xs, bottom: spacing.md),
           sliver: SliverToBoxAdapter(
             child: NoticeFilterBar(
               filter: filter,
               onReadFilter: filterController.setRead,
               onCategory: filterController.toggleCategory,
+              padding: EdgeInsets.symmetric(horizontal: spacing.lg),
             ),
           ),
         ),
