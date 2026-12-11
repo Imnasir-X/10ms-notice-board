@@ -12,6 +12,7 @@ import 'widgets/message_view.dart';
 import 'widgets/notice_card.dart';
 import 'widgets/notice_filter_bar.dart';
 import 'widgets/notice_skeleton_list.dart';
+import 'widgets/settings_sheet.dart';
 import 'widgets/unread_badge.dart';
 
 /// The single screen: notices, filters, and every loading/empty/error state.
@@ -32,6 +33,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // `.tr()` alone does not subscribe to language changes; reading the
+    // locale here rebuilds the screen when the student switches language.
+    context.locale;
     final notices = ref.watch(noticesControllerProvider);
     final data = notices is AsyncData<NoticesState> ? notices.value : null;
     final hasList = data != null && data.notices.isNotEmpty;
@@ -59,7 +63,11 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                   ? null
                   : _markAllRead,
             ),
-          SizedBox(width: context.spacing.xs),
+          IconButton(
+            tooltip: 'a11y.settings'.tr(),
+            icon: const Icon(Icons.tune),
+            onPressed: () => showSettingsSheet(context),
+          ),
         ],
       ),
       body: SafeArea(

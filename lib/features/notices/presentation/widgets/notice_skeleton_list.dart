@@ -41,6 +41,7 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
 
   @override
   Widget build(BuildContext context) {
+    context.locale; // rebuild the label on language change
     final spacing = context.spacing;
     final color = context.noticeColors.skeleton;
     Widget bar(double widthFactor) => FractionallySizedBox(
