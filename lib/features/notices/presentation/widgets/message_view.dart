@@ -78,7 +78,7 @@ class MessageView extends StatelessWidget {
                 icon,
                 size: spacing.iconBox,
                 color: tone == MessageTone.error
-                    ? theme.colorScheme.onSurfaceVariant
+                    ? theme.colorScheme.error
                     : theme.colorScheme.primary,
               ),
             ),
