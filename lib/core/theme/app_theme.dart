@@ -6,6 +6,9 @@ import 'app_tokens.dart';
 abstract final class AppTheme {
   static const AppSpacing _spacing = AppSpacing();
 
+  /// Bundled Bangla font, used for glyphs the system font lacks.
+  static const fontFallback = ['NotoSansBengali'];
+
   static ThemeData light() {
     final scheme =
         ColorScheme.fromSeed(
@@ -77,9 +80,16 @@ abstract final class AppTheme {
       borderRadius: BorderRadius.circular(_spacing.radius),
     );
     final stadium = const StadiumBorder();
+    // Start from the platform typography so every custom style below keeps
+    // the real font family instead of a bare TextStyle.
+    final textTheme = ThemeData(
+      colorScheme: scheme,
+      fontFamilyFallback: fontFallback,
+    ).textTheme;
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamilyFallback: fontFallback,
       scaffoldBackgroundColor: scheme.surface,
       extensions: [_spacing, noticeColors],
       appBarTheme: AppBarTheme(
@@ -89,9 +99,8 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleTextStyle: TextStyle(
+        titleTextStyle: textTheme.titleLarge?.copyWith(
           color: scheme.onSurface,
-          fontSize: 22,
           fontWeight: FontWeight.w700,
         ),
       ),
@@ -108,14 +117,18 @@ abstract final class AppTheme {
         showCheckmark: false,
         selectedColor: scheme.primary,
         backgroundColor: scheme.surface,
-        labelStyle: TextStyle(color: scheme.onSurface),
-        secondaryLabelStyle: TextStyle(color: scheme.onPrimary),
+        labelStyle: textTheme.labelLarge?.copyWith(color: scheme.onSurface),
+        secondaryLabelStyle: textTheme.labelLarge?.copyWith(
+          color: scheme.onPrimary,
+        ),
         padding: EdgeInsets.symmetric(horizontal: _spacing.xs),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: scheme.inverseSurface,
-        contentTextStyle: TextStyle(color: scheme.onInverseSurface),
+        contentTextStyle: textTheme.bodyMedium?.copyWith(
+          color: scheme.onInverseSurface,
+        ),
         actionTextColor: snackAction,
         shape: shape,
       ),

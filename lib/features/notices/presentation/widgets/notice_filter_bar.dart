@@ -29,7 +29,8 @@ class NoticeFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spacing = context.spacing;
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
 
     Widget chip({
       required String label,
@@ -39,7 +40,7 @@ class NoticeFilterBar extends StatelessWidget {
       label: Text(label),
       selected: selected,
       onSelected: (_) => onTap(),
-      labelStyle: TextStyle(
+      labelStyle: theme.textTheme.labelLarge?.copyWith(
         color: selected ? scheme.onPrimary : scheme.onSurface,
         fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
       ),
