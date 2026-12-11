@@ -111,12 +111,15 @@ void main() {
     expect(cardWidget(tester, 'n1').notice.isRead, isFalse);
     expect(cardWidget(tester, 'n2').notice.isRead, isFalse);
     expect(badge(tester), '2');
-    expect(find.text("Couldn't mark as read"), findsOneWidget);
+    expect(
+      find.text("Couldn't save that, so it's unread again."),
+      findsOneWidget,
+    );
     expect(find.textContaining('boom'), findsNothing, reason: 'no raw error');
     // The notice stays open so the student keeps reading.
     expect(find.text('Body of n1'), findsOneWidget);
 
-    await tester.tap(find.text('RETRY'));
+    await tester.tap(find.text('Retry'));
     await settle(tester);
 
     expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
@@ -161,10 +164,13 @@ void main() {
     await settle(tester);
 
     expect(badge(tester), '2');
-    expect(find.text("Couldn't mark all as read"), findsOneWidget);
+    expect(
+      find.text("Couldn't mark them all as read. Nothing was changed."),
+      findsOneWidget,
+    );
     expect(cardWidget(tester, 'n3').notice.isRead, isTrue);
 
-    await tester.tap(find.text('RETRY'));
+    await tester.tap(find.text('Retry'));
     await settle(tester);
     expect(find.byKey(const ValueKey('unread-badge')), findsNothing);
     expect(repository.markAllCalls, 2);
@@ -177,14 +183,16 @@ void main() {
     await pumpNoticeApp(tester, repository: repository);
     await settle(tester);
 
-    expect(find.text("Couldn't load notices"), findsOneWidget);
+    expect(find.text("We couldn't load your notices"), findsOneWidget);
     expect(
-      find.text("You're offline. Connect to the internet and try again."),
+      find.text(
+        'You seem to be offline. Connect to the internet, then tap Try again.',
+      ),
       findsOneWidget,
     );
 
     repository.fetchGate = Completer();
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('Try again'));
     await tester.pump();
     expect(find.byType(NoticeSkeletonList), findsOneWidget);
     repository.fetchGate!.complete();
@@ -198,8 +206,13 @@ void main() {
     await pumpNoticeApp(tester, repository: repository);
     await settle(tester);
 
-    expect(find.text('No notices yet'), findsOneWidget);
-    expect(find.text('New notices from your school show up here'), findsOne);
+    expect(find.text('Nothing on the board yet'), findsOneWidget);
+    expect(
+      find.text(
+        'When your teachers post an update, it will show up right here.',
+      ),
+      findsOne,
+    );
   });
 
   testWidgets('Unread filter hides read notices and shows the caught-up view', (
@@ -215,7 +228,7 @@ void main() {
 
     await tester.tap(find.text('Mark all read'));
     await settle(tester);
-    expect(find.text("You're all caught up"), findsOneWidget);
+    expect(find.text("You're all caught up!"), findsOneWidget);
   });
 
   testWidgets('category chips filter the list', (tester) async {

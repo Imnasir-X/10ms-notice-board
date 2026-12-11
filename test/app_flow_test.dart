@@ -83,7 +83,10 @@ void main() {
 
     await tester.tap(find.text('Class rescheduled'));
     await wait(tester, 500);
-    expect(find.text("Couldn't mark as read"), findsOneWidget);
+    expect(
+      find.text("Couldn't save that, so it's unread again."),
+      findsOneWidget,
+    );
     expect(
       tester
           .widget<NoticeCard>(find.byKey(const ValueKey('n_001')))
@@ -92,7 +95,7 @@ void main() {
       isFalse,
     );
 
-    await tester.tap(find.text('RETRY'));
+    await tester.tap(find.text('Retry'));
     await wait(tester, 500);
     expect(
       tester
@@ -110,10 +113,10 @@ void main() {
     await pumpRealApp(tester);
     await wait(tester);
 
-    expect(find.text("Couldn't load notices"), findsOneWidget);
+    expect(find.text("We couldn't load your notices"), findsOneWidget);
 
     connectivity.online = true;
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('Try again'));
     await wait(tester);
     expect(find.text('Class rescheduled'), findsOneWidget);
   });
@@ -127,10 +130,13 @@ void main() {
     await wait(tester, 200);
     await tester.tap(find.text('Reload now'));
     await wait(tester);
-    expect(find.text("Couldn't load notices"), findsOneWidget);
-    expect(find.text('Check your connection and try again.'), findsOneWidget);
+    expect(find.text("We couldn't load your notices"), findsOneWidget);
+    expect(
+      find.text('Something went wrong on our side. Give it another try.'),
+      findsOneWidget,
+    );
 
-    await tester.tap(find.text('Retry'));
+    await tester.tap(find.text('Try again'));
     await wait(tester);
     expect(find.text('Class rescheduled'), findsOneWidget);
   });

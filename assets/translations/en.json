@@ -1,5 +1,7 @@
 {
-  "app": { "title": "Notice 101" },
+  "app": {
+    "title": "Notice 101"
+  },
   "notices": {
     "title": "Notices",
     "markAllRead": "Mark all read",
@@ -23,29 +25,30 @@
   },
   "empty": {
     "noNotices": {
-      "title": "No notices yet",
-      "body": "New notices from your school show up here"
+      "title": "Nothing on the board yet",
+      "body": "When your teachers post an update, it will show up right here."
     },
     "caughtUp": {
-      "title": "You're all caught up",
-      "body": "There are no unread notices right now."
+      "title": "You're all caught up!",
+      "body": "You've read every notice. Nice work!"
     },
     "category": {
       "title": "Nothing here yet",
-      "body": "There are no notices in this category."
-    }
+      "body": "No notices in this category right now. Try another one above."
+    },
+    "hint": "Check back after class"
   },
   "error": {
-    "title": "Couldn't load notices",
-    "body": "Check your connection and try again.",
-    "offlineBody": "You're offline. Connect to the internet and try again.",
-    "retry": "Retry"
+    "title": "We couldn't load your notices",
+    "body": "Something went wrong on our side. Give it another try.",
+    "offlineBody": "You seem to be offline. Connect to the internet, then tap Try again.",
+    "retry": "Try again"
   },
   "snack": {
-    "markReadFailed": "Couldn't mark as read",
-    "markAllFailed": "Couldn't mark all as read",
+    "markReadFailed": "Couldn't save that, so it's unread again.",
+    "markAllFailed": "Couldn't mark them all as read. Nothing was changed.",
     "refreshFailed": "Couldn't refresh. Showing your last notices.",
-    "retry": "RETRY"
+    "retry": "Retry"
   },
   "settings": {
     "title": "Settings",

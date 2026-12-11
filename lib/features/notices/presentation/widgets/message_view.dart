@@ -2,9 +2,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_tokens.dart';
+import 'notice_illustration.dart';
 
-/// Centered icon + title + text (+ optional button). Used for the empty,
-/// all-caught-up and error states.
+/// Centered picture + title + text (+ a short hint line and an optional
+/// button). Used for the empty, all-caught-up and error states. The picture
+/// is either a small [NoticeIllustration] or an icon in a soft circle.
 ///
 /// By default it scrolls itself, so pull to refresh works and large text
 /// never overflows. Inside a sliver list (which already scrolls) pass
@@ -12,17 +14,23 @@ import '../../../../core/theme/app_tokens.dart';
 class MessageView extends StatelessWidget {
   const MessageView({
     super.key,
-    required this.icon,
+    this.icon,
+    this.illustration,
     required this.title,
     required this.body,
+    this.hint,
     this.tone = MessageTone.calm,
     this.action,
     this.scrollable = true,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final IllustrationKind? illustration;
   final String title;
   final String body;
+
+  /// A short, friendly next step ("Check back after class").
+  final String? hint;
   final MessageTone tone;
   final Widget? action;
   final bool scrollable;
@@ -64,25 +72,28 @@ class MessageView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: circle,
-            height: circle,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: tone == MessageTone.error
-                  ? colors.errorTint
-                  : colors.iconBackground,
-            ),
-            child: ExcludeSemantics(
-              child: Icon(
-                icon,
-                size: spacing.iconBox,
+          if (illustration case final kind?)
+            NoticeIllustration(kind: kind)
+          else
+            Container(
+              width: circle,
+              height: circle,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
                 color: tone == MessageTone.error
-                    ? theme.colorScheme.error
-                    : theme.colorScheme.primary,
+                    ? colors.errorTint
+                    : colors.iconBackground,
+              ),
+              child: ExcludeSemantics(
+                child: Icon(
+                  icon,
+                  size: spacing.iconBox,
+                  color: tone == MessageTone.error
+                      ? theme.colorScheme.error
+                      : theme.colorScheme.primary,
+                ),
               ),
             ),
-          ),
           SizedBox(height: spacing.lg),
           Text(
             title,
@@ -99,6 +110,17 @@ class MessageView extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
+          if (hint case final hint?) ...[
+            SizedBox(height: spacing.md),
+            Text(
+              hint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: theme.colorScheme.primary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
           if (action case final action?) ...[
             SizedBox(height: spacing.lg),
             action,

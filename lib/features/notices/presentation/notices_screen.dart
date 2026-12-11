@@ -11,6 +11,7 @@ import 'controllers/notices_controller.dart';
 import 'widgets/message_view.dart';
 import 'widgets/notice_card.dart';
 import 'widgets/notice_filter_bar.dart';
+import 'widgets/notice_illustration.dart';
 import 'widgets/notice_skeleton_list.dart';
 import 'widgets/settings_sheet.dart';
 import 'widgets/unread_badge.dart';
@@ -90,9 +91,10 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
             onRefresh: _refresh,
             child: value.notices.isEmpty
                 ? MessageView(
-                    icon: Icons.campaign_outlined,
+                    illustration: IllustrationKind.emptyBoard,
                     title: 'empty.noNotices.title'.tr(),
                     body: 'empty.noNotices.body'.tr(),
+                    hint: 'empty.hint'.tr(),
                   )
                 : _NoticeList(state: value, onOpen: _open),
           ),
@@ -203,9 +205,10 @@ class _NoticeList extends ConsumerWidget {
             hasScrollBody: false,
             child: filter.read == ReadFilter.unread
                 ? MessageView(
-                    icon: Icons.done_all,
+                    illustration: IllustrationKind.caughtUp,
                     title: 'empty.caughtUp.title'.tr(),
                     body: 'empty.caughtUp.body'.tr(),
+                    hint: 'empty.hint'.tr(),
                     scrollable: false,
                   )
                 : MessageView(
