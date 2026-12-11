@@ -184,6 +184,13 @@ abstract final class AppTheme {
         ),
         actionTextColor: snackAction,
         shape: shape,
+        elevation: 2,
+        insetPadding: EdgeInsets.fromLTRB(
+          _spacing.lg,
+          0,
+          _spacing.lg,
+          _spacing.lg,
+        ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(shape: stadium),

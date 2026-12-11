@@ -209,7 +209,12 @@ class _NoticeList extends ConsumerWidget {
           )
         else
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(spacing.lg, 0, spacing.lg, spacing.xl),
+            padding: EdgeInsets.fromLTRB(
+              spacing.lg,
+              0,
+              spacing.lg,
+              spacing.listEnd,
+            ),
             sliver: SliverList.separated(
               itemCount: visible.length,
               separatorBuilder: (_, _) => SizedBox(height: spacing.md),

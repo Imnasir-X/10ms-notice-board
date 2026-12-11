@@ -15,6 +15,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     this.radius = 16,
     this.iconBox = 40,
     this.dot = 8,
+    this.listEnd = 96,
   });
 
   final double xxs;
@@ -27,6 +28,9 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   final double radius;
   final double iconBox;
   final double dot;
+
+  /// Empty space under the last card so a snackbar never covers it.
+  final double listEnd;
 
   @override
   AppSpacing copyWith({double? radius}) =>
