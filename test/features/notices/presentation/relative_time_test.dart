@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:notice_board/features/notices/presentation/formatting/relative_time.dart';
 
 void main() {
@@ -34,5 +35,26 @@ void main() {
       relativeTimeOf(now.add(const Duration(minutes: 3)), now),
       isA<JustNow>(),
     );
+  });
+
+  group('Bangla wording', () {
+    setUpAll(initializeDateFormatting);
+
+    test('weekdays and dates use full Bangla words and digits', () {
+      // 9 Dec 2026 is a Wednesday.
+      expect(
+        formatRelativeTime(OnWeekday(DateTime(2026, 12, 9)), 'bn'),
+        'বুধবার',
+      );
+      expect(
+        formatRelativeTime(OnDate(DateTime(2026, 12, 2)), 'bn'),
+        '২ ডিসেম্বর',
+      );
+    });
+
+    test('English keeps the short forms', () {
+      expect(formatRelativeTime(OnWeekday(DateTime(2026, 12, 9)), 'en'), 'Wed');
+      expect(formatRelativeTime(OnDate(DateTime(2026, 12, 2)), 'en'), 'Dec 2');
+    });
   });
 }

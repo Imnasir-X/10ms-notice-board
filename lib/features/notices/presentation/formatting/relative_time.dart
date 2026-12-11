@@ -52,8 +52,12 @@ RelativeTime relativeTimeOf(DateTime moment, DateTime now) {
 }
 
 /// Puts a [RelativeTime] into words for [locale] ("2 h ago", "২ ঘণ্টা আগে").
+///
+/// Bangla uses Bangla digits and the full words people say: "বুধবার"
+/// rather than the abbreviation "বুধ", and "২ ডিসেম্বর" for older dates.
 String formatRelativeTime(RelativeTime time, String locale) {
   String number(int n) => NumberFormat.decimalPattern(locale).format(n);
+  final bangla = locale.startsWith('bn');
   return switch (time) {
     JustNow() => 'time.justNow'.tr(),
     MinutesAgo(:final minutes) => 'time.minutesAgo'.tr(
@@ -63,7 +67,11 @@ String formatRelativeTime(RelativeTime time, String locale) {
       namedArgs: {'n': number(hours)},
     ),
     Yesterday() => 'time.yesterday'.tr(),
-    OnWeekday(:final date) => DateFormat.E(locale).format(date),
-    OnDate(:final date) => DateFormat.MMMd(locale).format(date),
+    OnWeekday(:final date) =>
+      (bangla ? DateFormat.EEEE(locale) : DateFormat.E(locale)).format(date),
+    OnDate(:final date) =>
+      (bangla ? DateFormat.MMMMd(locale) : DateFormat.MMMd(locale)).format(
+        date,
+      ),
   };
 }

@@ -20,6 +20,9 @@ Future<void> main() async {
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('bn')],
       path: 'assets/translations',
+      // Bangla first, as most students read it best; English is one tap
+      // away in Settings, and the choice is remembered.
+      startLocale: const Locale('bn'),
       fallbackLocale: const Locale('en'),
       child: ProviderScope(
         // Errors are shown to the student with a Retry button, so Riverpod's
