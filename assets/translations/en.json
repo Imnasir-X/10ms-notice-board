@@ -1,0 +1,82 @@
+{
+  "app": { "title": "Notice 101" },
+  "notices": {
+    "title": "Notices",
+    "markAllRead": "Mark all read",
+    "new": "New"
+  },
+  "filter": {
+    "label": "Filter notices",
+    "all": "All",
+    "unread": "Unread"
+  },
+  "category": {
+    "classes": "Classes",
+    "exams": "Exams",
+    "general": "General"
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{n} min ago",
+    "hoursAgo": "{n} h ago",
+    "yesterday": "Yesterday"
+  },
+  "empty": {
+    "noNotices": {
+      "title": "No notices yet",
+      "body": "New notices from your school show up here"
+    },
+    "caughtUp": {
+      "title": "You're all caught up",
+      "body": "There are no unread notices right now."
+    },
+    "category": {
+      "title": "Nothing here yet",
+      "body": "There are no notices in this category."
+    }
+  },
+  "error": {
+    "title": "Couldn't load notices",
+    "body": "Check your connection and try again.",
+    "offlineBody": "You're offline. Connect to the internet and try again.",
+    "retry": "Retry"
+  },
+  "snack": {
+    "markReadFailed": "Couldn't mark as read",
+    "markAllFailed": "Couldn't mark all as read",
+    "refreshFailed": "Couldn't refresh. Showing your last notices.",
+    "retry": "RETRY"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "demoTools": "Demo tools",
+    "demoToolsHint": "Each switch fails one request, then turns itself off."
+  },
+  "language": {
+    "en": "English",
+    "bn": "বাংলা"
+  },
+  "theme": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "demo": {
+    "failNextLoad": "Make the next load fail",
+    "failNextLoadHint": "Then tap Reload now to see the error state.",
+    "failNextSave": "Make the next save fail",
+    "failNextSaveHint": "Then open an unread notice to see the rollback.",
+    "reloadNow": "Reload now"
+  },
+  "a11y": {
+    "unreadNotice": "Unread notice",
+    "readNotice": "Read notice",
+    "loading": "Loading notices",
+    "openHint": "open notice",
+    "closeHint": "close notice",
+    "settings": "Settings",
+    "unreadCount": "{count} unread notices"
+  }
+}
