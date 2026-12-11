@@ -76,12 +76,18 @@ flutter:
     - assets/translations/
     - assets/mock/
 
-  # Bundled so Bangla looks the same on every phone (SIL Open Font License,
-  # see assets/fonts/OFL.txt). Used as a fallback after the system font.
+  # One family for Bangla and English, so both scripts share one rhythm.
+  # Hind Siliguri from github.com/google/fonts (SIL Open Font License, see
+  # assets/fonts/OFL.txt). Only the three weights the UI uses are bundled.
   fonts:
-    - family: NotoSansBengali
+    - family: HindSiliguri
       fonts:
-        - asset: assets/fonts/NotoSansBengali.ttf
+        - asset: assets/fonts/HindSiliguri-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HindSiliguri-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HindSiliguri-Bold.ttf
+          weight: 700
 
   # To add assets to your application, add an assets section, like this:
   # assets:

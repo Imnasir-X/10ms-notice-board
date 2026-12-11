@@ -6,8 +6,8 @@ import 'app_tokens.dart';
 abstract final class AppTheme {
   static const AppSpacing _spacing = AppSpacing();
 
-  /// Bundled Bangla font, used for glyphs the system font lacks.
-  static const fontFallback = ['NotoSansBengali'];
+  /// Bundled font for both scripts (Hind Siliguri, weights 400/500/700).
+  static const fontFamily = 'HindSiliguri';
 
   static ThemeData light() {
     final scheme =
@@ -82,14 +82,14 @@ abstract final class AppTheme {
     final stadium = const StadiumBorder();
     // Start from the platform typography so every custom style below keeps
     // the real font family instead of a bare TextStyle.
-    final textTheme = ThemeData(
-      colorScheme: scheme,
-      fontFamilyFallback: fontFallback,
-    ).textTheme;
+    final textTheme = _sized(
+      ThemeData(colorScheme: scheme, fontFamily: fontFamily).textTheme,
+    );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      fontFamilyFallback: fontFallback,
+      fontFamily: fontFamily,
+      textTheme: textTheme,
       scaffoldBackgroundColor: scheme.surface,
       extensions: [_spacing, noticeColors],
       appBarTheme: AppBarTheme(
@@ -137,4 +137,22 @@ abstract final class AppTheme {
       ),
     );
   }
+
+  /// Slightly larger titles, and bold headings so Bangla reads clearly.
+  /// Only the bundled weights (400/500/700) are used.
+  static TextTheme _sized(TextTheme base) => base.copyWith(
+    titleLarge: base.titleLarge?.copyWith(
+      fontSize: 24,
+      fontWeight: FontWeight.w700,
+    ),
+    titleMedium: base.titleMedium?.copyWith(
+      fontSize: 17,
+      fontWeight: FontWeight.w700,
+    ),
+    titleSmall: base.titleSmall?.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w700,
+    ),
+    labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+  );
 }

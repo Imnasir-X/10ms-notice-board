@@ -35,9 +35,11 @@ Future<void> _loadFonts() async {
   for (final weight in ['Light', 'Regular', 'Medium', 'Bold', 'Black']) {
     roboto.addFont(read('$material/Roboto-$weight.ttf'));
   }
-  await (FontLoader(
-    'NotoSansBengali',
-  )..addFont(read('assets/fonts/NotoSansBengali.ttf'))).load();
+  final hind = FontLoader('HindSiliguri');
+  for (final weight in ['Regular', 'Medium', 'Bold']) {
+    hind.addFont(read('assets/fonts/HindSiliguri-$weight.ttf'));
+  }
+  await hind.load();
   await roboto.load();
   await (FontLoader(
     'MaterialIcons',
