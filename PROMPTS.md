@@ -1,8 +1,18 @@
 # AI usage log
 
-This app was built with an AI coding agent. Below are the prompts, in order: first what I gave it, then the working steps it followed, one per commit. The last section lists the AI mistakes that were really found during the build and how each was fixed. Nothing in it is invented. Every item can be traced to a commit or to a test that failed first.
+An AI coding agent wrote the code for this app from the prompts below. I gave it the brief and these messages, reviewed what it produced, and sent review points back.
+
+Below, in order: my own messages, the brief, the plan and build instruction, the agent's working steps, my polish request after v1.0.0, and the AI mistakes caught along the way.
 
 ---
+
+## 0. My own messages to the agent (verbatim, typos included)
+
+> And listen i wanna apply on 10 MS junior product engineer
+
+> First tell me whats u gonna build
+
+> You built it and add yo the git
 
 ## 1. The brief
 
@@ -57,22 +67,35 @@ This app was built with an AI coding agent. Below are the prompts, in order: fir
 
 ---
 
-## 5. AI mistakes found and fixed during the build
+## 5. Polish request after reviewing v1.0.0
 
-Each of these was caught by the analyzer, a failing test, or by looking at the rendered screenshots. None of them reached a commit unfixed.
+The review points I sent after v1.0.0 (the brief's palette and stack stayed mandatory). Points 13–15 are shortened here:
 
-1. **Bangla text was about to be copied wrong.** Extracting the brief's JSON from the PDF with `pdftotext` added stray spaces after the ু vowel sign (`ছু টির`, `থাকু ন`, `নতু ন`). The strings were checked against the rendered page and compared character by character with a script. The committed `notices.json` has the correct `ছুটির`, `থাকুন`, `নতুন`.
-2. **Deprecated Material bridge.** The first app wiring wrapped the app in `MaterialUiCompatibilityBridge`. The analyzer flagged it as deprecated (Material now lives in `package:material_ui`), so it was removed.
-3. **Bangla had no Material/Cupertino localizations.** Only easy_localization's delegates were registered, and those are the legacy `flutter/material` types. The Bangla widget test printed "A CupertinoLocalizations delegate that supports the bn locale was not found". Fixed by registering `GlobalMaterialLocalizations.delegates` from material_ui.
-4. **"Mark all read" overflowed the app bar** in Bangla at 2× text (caught by the large-font widget test). At large text sizes it is now an icon button with the same tooltip and label.
-5. **"You're all caught up" would have crashed.** The message view used a `LayoutBuilder` inside `SliverFillRemaining(hasScrollBody: false)`, which throws "LayoutBuilder does not support returning intrinsic dimensions". The widget test for the Unread filter caught it. Inside slivers the view is now non-scrolling.
-6. **A test that could not fail.** The first version of "an older refresh cannot overwrite a newer reload" awaited a future that never completed, using a timeout that returned `true`, so it passed vacuously. It was rewritten to release the stale request with *different* data and assert that it is ignored.
-7. **Retry test assumed timing.** It expected to see skeletons after Retry, but the fake repository answered instantly. The fetch is now gated so the skeleton is actually checked.
-8. **Translations hung after the first widget test.** easy_localization loads JSON through `rootBundle`, whose cached futures belong to the first test's fake-async zone. From the second test on, nothing rendered. Tests now load translations from disk with a small `AssetLoader`.
-9. **Over-strict semantics assertion.** `matchesSemantics` failed on the focus flag that `InkWell` adds, and `containsSemantics` is deprecated. The test now uses `isSemantics` with explicit expanded state.
-10. **Custom text styles lost the font.** The `AppBar` title, chip labels and snackbar used bare `TextStyle`s, which have no font family. This showed up in the rendered screenshots as placeholder boxes. They now derive from the theme's `textTheme`.
-11. **Screenshots leaked state between shots.** shared_preferences was reset only once per file, so notices read in one screenshot were still read in the next. The "Save failed" shot therefore showed no rollback, because the notice was already read and the controller correctly ignored the save. Each shot now starts from a fresh install.
-12. **A lazy-list assertion.** The restart test counted unread cards, but `ListView` only builds visible items, so it found 4 instead of 5. It now asserts on the unread badge.
-13. **Awaiting itself in `build()`.** A draft of `NoticesController.build()` returned `future` from inside `build` when a newer load had started. That can wait on itself. It was removed before the commit, and the generation counter is now only checked in `refresh()` and `reload()`.
-14. **Double override in the test helper.** The end-to-end tests overrode `noticeRepositoryProvider` while the helper also did ("Tried to override a provider twice"). The helper's repository is now optional.
-15. **Analyzer `prefer_initializing_formals`.** The mock API and repository constructors were rewritten with Dart 3.14 private named parameters (`required this._dio`).
+> 1. Filter chip row horizontally scrollable so nothing wraps (English "General" was wrapping). Filled chips: tinted when unselected, solid when selected, no outlines.
+> 2. Snackbar: remove the thick black outline artifact; add bottom padding to the list so the snackbar/last card don't overlap.
+> 3. Skeleton: match the real layout (header badge, chip row, card shapes), slightly darker so it's visible in light and dark mode; no layout jump on data arrival.
+> 4. Read cards: fade less; read title must have ≥4.5:1 contrast against its card in light AND dark; icon tile stays visible. Unread must remain obvious without colour alone (bold + dot + "New" label).
+> 5. Settings icon → gear. Hide "Demo tools" unless kDebugMode (or a compile-time flag); keep a documented way to trigger failure states in debug. Update README's "how to trigger states" accordingly.
+> 6. Error state icon red (#E5484D) on its pink circle.
+> 7. Soft card style: page background #F6F7F9 in light, radius 16, no border, very light shadow. In dark mode use a lighter surface tone instead of shadow so cards still separate.
+> 8. Category differentiation using ONLY tints/shades of the brief palette (cyan/navy/#E6F6FA etc.) plus a distinct icon per category — no new hues like amber/violet.
+> 9. One font family for both scripts: Hind Siliguri, bundle only weights 400, 500, 700 (OFL licence file kept, from Google Fonts' official repo), update pubspec, remove Noto Sans Bengali, fix README font line. Bold Bangla headings, slightly bigger titles.
+> 10. Warmer, friendly copy (en + bn) and a small illustration on the empty and all-caught-up states, drawn with Flutter shapes/CustomPainter or an SVG you author — no stock art, no new package unless truly needed. Add a short action line like "Check back after class".
+> 11. Default language Bangla (English via toggle). Natural Bangla relative times ("২ ঘণ্টা আগে").
+> 12. Mock data: the 5 original notices from the brief stay VERBATIM. Rewrite only the 7 added ones to sound like real 10 Minute School notices (mock exam, assignment deadline, live class reschedule, bonus content, etc.). If titles or read flags change, update tests asserting counts (12 notices, 6 unread) accordingly.
+> 13. README: cut by about a third. Put screenshots, APK link and run steps on top. Keep the "5 s vs 0.5 s" and published_at sections intact. Cut Architecture and Key decisions hardest. Keep the placeholder for phone screenshots/30 s recording but word it as a short "Phone recording: coming" line.
+> 14. PROMPTS.md: trim the AI-mistakes list to the 5–6 most important, clearly explainable ones. Do NOT invent any prompts. Note honestly that an AI agent built the code from these.
+> 15. Repo description and topics.
+
+The agent made each point its own commit (or a few small ones), re-rendered every screenshot and looked at them before release v1.1.0.
+
+## 6. AI mistakes caught and fixed
+
+The six that mattered most. Each was caught by a failing test, the analyzer, or by looking at a rendered screenshot.
+
+1. **Bangla text was about to be copied wrong.** Extracting the brief's JSON with `pdftotext` added stray spaces after the ু vowel sign (`ছু টির`, `থাকু ন`). The strings were compared character by character with the rendered PDF, so `notices.json` has the correct `ছুটির`, `থাকুন`, `নতুন`.
+2. **Bangla had no Material/Cupertino localizations.** Only easy_localization's delegates were registered, which cover the legacy `flutter/material` types; the Bangla widget test failed with "A CupertinoLocalizations delegate that supports the bn locale was not found". Fixed by registering `GlobalMaterialLocalizations.delegates` from material_ui.
+3. **"You're all caught up" would have crashed.** The message view used a `LayoutBuilder` inside `SliverFillRemaining(hasScrollBody: false)`, which throws because LayoutBuilder can't report intrinsic sizes. The Unread-filter widget test caught it; inside slivers the view is now non-scrolling.
+4. **A test that could not fail.** The first "an older refresh cannot overwrite a newer reload" test awaited a future that never completed, behind a timeout that returned `true`, so it passed without checking anything. It now releases the stale response with different data and asserts it is ignored.
+5. **Screenshots leaked state between shots.** shared_preferences was reset once per file, so the "Save failed" shot used a notice that an earlier shot had already read, and no rollback appeared. Each shot now starts from a fresh install.
+6. **The "black outline" round the snackbar was a test artefact.** Flutter tests draw shadows as hard black outlines unless `debugDisableShadows` is turned off, so the first screenshots showed a thick black border that a phone would not. The renderer now draws real shadows, and the snackbar elevation was lowered as well.
