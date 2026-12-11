@@ -1,0 +1,271 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:notice_board/features/notices/domain/notice_category.dart';
+import 'package:notice_board/features/notices/domain/notice_failure.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notice_card.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notice_skeleton_list.dart';
+
+import '../../../helpers/fake_notice_repository.dart';
+import '../../../helpers/pump_app.dart';
+
+void main() {
+  late FakeNoticeRepository repository;
+
+  setUp(() {
+    repository = FakeNoticeRepository([
+      testNotice('n1', category: NoticeCategory.exams),
+      testNotice(
+        'n2',
+        category: NoticeCategory.classes,
+        age: const Duration(days: 1),
+      ),
+      testNotice('n3', isRead: true, age: const Duration(days: 4)),
+    ]);
+  });
+
+  String badge(WidgetTester tester) => tester
+      .widget<Text>(
+        find.descendant(
+          of: find.byKey(const ValueKey('unread-badge')),
+          matching: find.byType(Text),
+        ),
+      )
+      .data!;
+
+  Finder card(String id) => find.byKey(ValueKey(id));
+
+  NoticeCard cardWidget(WidgetTester tester, String id) =>
+      tester.widget<NoticeCard>(card(id));
+
+  testWidgets('shows skeletons while loading, then the list with a badge', (
+    tester,
+  ) async {
+    repository.fetchGate = Completer();
+    await pumpNoticeApp(tester, repository: repository);
+
+    expect(find.byType(NoticeSkeletonList), findsOneWidget);
+    expect(find.text('Notices'), findsOneWidget);
+    expect(find.text('Mark all read'), findsNothing);
+
+    repository.fetchGate!.complete();
+    await settle(tester);
+
+    expect(find.byType(NoticeSkeletonList), findsNothing);
+    expect(find.text('Title n1'), findsOneWidget);
+    expect(find.text('2 h ago · Exams'), findsOneWidget);
+    expect(find.text('Yesterday · Classes'), findsOneWidget);
+    expect(find.text('New'), findsNWidgets(2));
+    expect(badge(tester), '2');
+  });
+
+  testWidgets('tapping opens in place, marks read and counts the badge down '
+      'before the save answers', (tester) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    repository.saveGate = Completer();
+    await tester.tap(card('n1'));
+    await tester.pump();
+
+    expect(find.text('Body of n1'), findsOneWidget);
+    expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
+    expect(badge(tester), '1');
+
+    repository.saveGate!.complete();
+    await settle(tester);
+    expect(repository.markReadCalls, ['n1']);
+    expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
+  });
+
+  testWidgets('a failed save rolls back kindly and Retry saves it', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    repository.failNextSave = const NoticeServerFailure('boom');
+    await tester.tap(card('n1'));
+    await settle(tester);
+
+    expect(cardWidget(tester, 'n1').notice.isRead, isFalse);
+    expect(cardWidget(tester, 'n2').notice.isRead, isFalse);
+    expect(badge(tester), '2');
+    expect(find.text("Couldn't mark as read"), findsOneWidget);
+    expect(find.textContaining('boom'), findsNothing, reason: 'no raw error');
+    // The notice stays open so the student keeps reading.
+    expect(find.text('Body of n1'), findsOneWidget);
+
+    await tester.tap(find.text('RETRY'));
+    await settle(tester);
+
+    expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
+    expect(badge(tester), '1');
+    expect(repository.markReadCalls, ['n1', 'n1']);
+  });
+
+  testWidgets('a double tap sends one save and leaves the notice open', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    repository.saveGate = Completer();
+    await tester.tap(card('n1'));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(card('n1'));
+    await tester.pump();
+    repository.saveGate!.complete();
+    await settle(tester);
+
+    expect(repository.markReadCalls, ['n1']);
+    expect(find.text('Body of n1'), findsOneWidget);
+  });
+
+  testWidgets('Mark all read is optimistic and rolls back on failure', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    repository
+      ..saveGate = Completer()
+      ..failNextSave = const NoticeOfflineFailure();
+    await tester.tap(find.text('Mark all read'));
+    await tester.pump();
+
+    expect(find.byKey(const ValueKey('unread-badge')), findsNothing);
+    expect(find.text('New'), findsNothing);
+
+    repository.saveGate!.complete();
+    await settle(tester);
+
+    expect(badge(tester), '2');
+    expect(find.text("Couldn't mark all as read"), findsOneWidget);
+    expect(cardWidget(tester, 'n3').notice.isRead, isTrue);
+
+    await tester.tap(find.text('RETRY'));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('unread-badge')), findsNothing);
+    expect(repository.markAllCalls, 2);
+  });
+
+  testWidgets('error state offers Retry, which loads the notices', (
+    tester,
+  ) async {
+    repository.failNextFetch = const NoticeOfflineFailure();
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    expect(find.text("Couldn't load notices"), findsOneWidget);
+    expect(
+      find.text("You're offline. Connect to the internet and try again."),
+      findsOneWidget,
+    );
+
+    repository.fetchGate = Completer();
+    await tester.tap(find.text('Retry'));
+    await tester.pump();
+    expect(find.byType(NoticeSkeletonList), findsOneWidget);
+    repository.fetchGate!.complete();
+    await settle(tester);
+
+    expect(find.text('Title n1'), findsOneWidget);
+  });
+
+  testWidgets('empty list shows "No notices yet"', (tester) async {
+    repository.notices = [];
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    expect(find.text('No notices yet'), findsOneWidget);
+    expect(find.text('New notices from your school show up here'), findsOne);
+  });
+
+  testWidgets('Unread filter hides read notices and shows the caught-up view', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    await tester.tap(find.text('Unread'));
+    await settle(tester);
+    expect(card('n3'), findsNothing);
+    expect(card('n1'), findsOneWidget);
+
+    await tester.tap(find.text('Mark all read'));
+    await settle(tester);
+    expect(find.text("You're all caught up"), findsOneWidget);
+  });
+
+  testWidgets('category chips filter the list', (tester) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Classes'));
+    await settle(tester);
+    expect(card('n2'), findsOneWidget);
+    expect(card('n1'), findsNothing);
+
+    // Tapping again clears the category.
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Classes'));
+    await settle(tester);
+    expect(card('n1'), findsOneWidget);
+  });
+
+  testWidgets('pull to refresh keeps a pending save', (tester) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    repository.saveGate = Completer();
+    await tester.tap(card('n1'));
+    await tester.pump();
+
+    await tester.fling(card('n2'), const Offset(0, 400), 1000);
+    await settle(tester);
+    expect(repository.fetchCalls, 2);
+    expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
+
+    repository.saveGate!.complete();
+    await settle(tester);
+    expect(cardWidget(tester, 'n1').notice.isRead, isTrue);
+  });
+
+  testWidgets('Bangla and large text render without overflow', (tester) async {
+    await pumpNoticeApp(
+      tester,
+      repository: repository,
+      locale: const Locale('bn'),
+      textScale: 2,
+    );
+    await settle(tester);
+
+    expect(find.text('নোটিশ'), findsOneWidget);
+    expect(find.text('শিরোনাম n1'), findsOneWidget);
+    expect(find.text('২ ঘণ্টা আগে · পরীক্ষা'), findsOneWidget);
+    await tester.tap(card('n1'));
+    await settle(tester);
+    expect(find.text('বিস্তারিত n1'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('cards expose state to screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    expect(
+      tester.getSemantics(card('n1')),
+      isSemantics(
+        label: 'Unread notice. Title n1. 2 h ago · Exams',
+        isButton: true,
+        hasExpandedState: true,
+        isExpanded: false,
+        hasTapAction: true,
+        onTapHint: 'open notice',
+      ),
+    );
+    handle.dispose();
+  });
+}
