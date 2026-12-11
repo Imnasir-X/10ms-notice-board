@@ -1,0 +1,124 @@
+{
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "classes",
+      "title_en": "New live class added",
+      "title_bn": "নতুন লাইভ ক্লাস যোগ হয়েছে",
+      "body_en": "A live Physics problem-solving class has been added for Saturday at 8 PM.",
+      "body_bn": "শনিবার রাত ৮টায় পদার্থবিজ্ঞানের একটি লাইভ প্রবলেম সলভিং ক্লাস যোগ করা হয়েছে।",
+      "published_at": "2026-12-10T18:20:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_007",
+      "category": "exams",
+      "title_en": "Exam routine published",
+      "title_bn": "পরীক্ষার রুটিন প্রকাশিত হয়েছে",
+      "body_en": "The full routine for the half-yearly exams is out. Exams begin on 5 January.",
+      "body_bn": "অর্ধবার্ষিক পরীক্ষার পূর্ণ রুটিন প্রকাশিত হয়েছে। পরীক্ষা শুরু হবে ৫ জানুয়ারি।",
+      "published_at": "2026-12-09T10:00:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "general",
+      "title_en": "Fee reminder",
+      "title_bn": "ফি পরিশোধের অনুস্মারক",
+      "body_en": "Please pay the December course fee by 20 December to keep access to live classes.",
+      "body_bn": "লাইভ ক্লাসে যুক্ত থাকতে ২০ ডিসেম্বরের মধ্যে ডিসেম্বর মাসের কোর্স ফি পরিশোধ করো।",
+      "published_at": "2026-12-06T09:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_009",
+      "category": "classes",
+      "title_en": "Lecture notes uploaded",
+      "title_bn": "লেকচার নোট আপলোড হয়েছে",
+      "body_en": "Chemistry chapter 3 notes are ready to download from the class page.",
+      "body_bn": "রসায়ন তৃতীয় অধ্যায়ের নোট ক্লাস পেজ থেকে ডাউনলোড করা যাবে।",
+      "published_at": "2026-12-08T15:45:00+06:00",
+      "is_read": false
+    },
+    {
+      "id": "n_010",
+      "category": "exams",
+      "title_en": "Quiz results out",
+      "title_bn": "কুইজের ফলাফল প্রকাশিত",
+      "body_en": "Results for Weekly Quiz 7 are published. See your score and solutions in the Exams section.",
+      "body_bn": "সাপ্তাহিক কুইজ ৭-এর ফলাফল প্রকাশিত হয়েছে। পরীক্ষা অংশে তোমার স্কোর ও সমাধান দেখো।",
+      "published_at": "2026-12-07T20:10:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_011",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হয়েছে",
+      "body_en": "The study centre library now stays open until 9 PM during exam season.",
+      "body_bn": "পরীক্ষার মৌসুমে স্টাডি সেন্টারের লাইব্রেরি এখন রাত ৯টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "2026-12-04T12:00:00+06:00",
+      "is_read": true
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "Winter break schedule",
+      "title_bn": "শীতকালীন ছুটির সময়সূচি",
+      "body_en": "Winter break runs from 25 to 31 December. Recorded classes stay available.",
+      "body_bn": "২৫ থেকে ৩১ ডিসেম্বর শীতকালীন ছুটি থাকবে। রেকর্ড করা ক্লাস দেখা যাবে।",
+      "published_at": "2026-12-02T11:00:00+06:00",
+      "is_read": false
+    }
+  ]
+}
