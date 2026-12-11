@@ -51,6 +51,20 @@ abstract final class AppTheme {
         readTitle: Color.lerp(AppPalette.ink, Colors.white, 0.3)!,
         skeleton: AppPalette.ink.withValues(alpha: 0.08),
         errorTint: AppPalette.coral.withValues(alpha: 0.14),
+        // Classes: cyan on mist. Exams: deep teal on a stronger cyan tint.
+        // General: navy ink on a cool grey made from ink.
+        classesTone: const CategoryTone(
+          background: AppPalette.mist,
+          foreground: AppPalette.teal,
+        ),
+        examsTone: CategoryTone(
+          background: Color.lerp(Colors.white, AppPalette.teal, 0.2)!,
+          foreground: Color.lerp(AppPalette.teal, AppPalette.ink, 0.5)!,
+        ),
+        generalTone: CategoryTone(
+          background: Color.lerp(Colors.white, AppPalette.ink, 0.07)!,
+          foreground: AppPalette.ink,
+        ),
       ),
       page: lightPage,
       snackAction: Color.lerp(AppPalette.teal, Colors.white, 0.45)!,
@@ -85,6 +99,18 @@ abstract final class AppTheme {
         readTitle: Color.lerp(AppPalette.mist, darkCard, 0.25)!,
         skeleton: AppPalette.mist.withValues(alpha: 0.10),
         errorTint: AppPalette.coral.withValues(alpha: 0.22),
+        classesTone: CategoryTone(
+          background: Color.lerp(darkCard, AppPalette.teal, 0.25)!,
+          foreground: primary,
+        ),
+        examsTone: CategoryTone(
+          background: Color.lerp(darkCard, AppPalette.teal, 0.55)!,
+          foreground: AppPalette.mist,
+        ),
+        generalTone: CategoryTone(
+          background: Color.lerp(darkCard, AppPalette.mist, 0.1)!,
+          foreground: Color.lerp(AppPalette.mist, darkCard, 0.15)!,
+        ),
       ),
       page: AppPalette.ink,
       snackAction: AppPalette.teal,

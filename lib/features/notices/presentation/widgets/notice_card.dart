@@ -143,7 +143,7 @@ class _CategoryIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.spacing;
     final colors = context.noticeColors;
-    final scheme = Theme.of(context).colorScheme;
+    final tone = notice.category.toneIn(colors);
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -151,10 +151,10 @@ class _CategoryIcon extends StatelessWidget {
           width: spacing.iconBox,
           height: spacing.iconBox,
           decoration: BoxDecoration(
-            color: colors.iconBackground,
+            color: tone.background,
             borderRadius: BorderRadius.circular(spacing.md),
           ),
-          child: Icon(notice.category.icon, color: scheme.primary),
+          child: Icon(notice.category.icon, color: tone.foreground),
         ),
         if (!notice.isRead)
           Positioned(

@@ -36,6 +36,21 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
   AppSpacing lerp(AppSpacing? other, double t) => this;
 }
 
+/// Icon tile colours for one notice category.
+@immutable
+class CategoryTone {
+  const CategoryTone({required this.background, required this.foreground});
+
+  final Color background;
+  final Color foreground;
+
+  static CategoryTone lerp(CategoryTone a, CategoryTone b, double t) =>
+      CategoryTone(
+        background: Color.lerp(a.background, b.background, t)!,
+        foreground: Color.lerp(a.foreground, b.foreground, t)!,
+      );
+}
+
 /// Notice-specific colours that do not map cleanly onto [ColorScheme].
 @immutable
 class NoticeColors extends ThemeExtension<NoticeColors> {
@@ -47,6 +62,9 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
     required this.readTitle,
     required this.skeleton,
     required this.errorTint,
+    required this.classesTone,
+    required this.examsTone,
+    required this.generalTone,
   });
 
   /// Colour of the unread dot and the "New" label.
@@ -70,6 +88,12 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
   /// Soft background behind the error icon.
   final Color errorTint;
 
+  /// Icon tiles per category. Only tints and shades of the brief's palette,
+  /// so categories differ by tone and by icon, never by a new hue.
+  final CategoryTone classesTone;
+  final CategoryTone examsTone;
+  final CategoryTone generalTone;
+
   @override
   NoticeColors copyWith({Color? cardSurface}) => NoticeColors(
     unreadAccent: unreadAccent,
@@ -79,6 +103,9 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
     readTitle: readTitle,
     skeleton: skeleton,
     errorTint: errorTint,
+    classesTone: classesTone,
+    examsTone: examsTone,
+    generalTone: generalTone,
   );
 
   @override
@@ -92,6 +119,9 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
       readTitle: Color.lerp(readTitle, other.readTitle, t)!,
       skeleton: Color.lerp(skeleton, other.skeleton, t)!,
       errorTint: Color.lerp(errorTint, other.errorTint, t)!,
+      classesTone: CategoryTone.lerp(classesTone, other.classesTone, t),
+      examsTone: CategoryTone.lerp(examsTone, other.examsTone, t),
+      generalTone: CategoryTone.lerp(generalTone, other.generalTone, t),
     );
   }
 }

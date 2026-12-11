@@ -35,6 +35,19 @@ void main() {
         );
       });
 
+      test('category icons stand out from their tiles (3:1)', () {
+        for (final tone in [
+          colors.classesTone,
+          colors.examsTone,
+          colors.generalTone,
+        ]) {
+          expect(
+            contrast(tone.foreground, tone.background),
+            greaterThanOrEqualTo(3),
+          );
+        }
+      });
+
       test('read title is quieter than unread', () {
         expect(
           contrast(colors.readTitle, card),
