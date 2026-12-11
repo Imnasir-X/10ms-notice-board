@@ -26,11 +26,11 @@ Future<void> initTestEnvironment() async {
   _initialised = true;
 }
 
-/// Pumps the real app around [repository], in [locale], and waits for the
+/// Pumps the real app around [repository] (or the overrides' own one), in [locale], and waits for the
 /// translations to load. The first notices load is left to the caller.
 Future<void> pumpNoticeApp(
   WidgetTester tester, {
-  required NoticeRepository repository,
+  NoticeRepository? repository,
   Locale locale = const Locale('en'),
   double textScale = 1,
   Size size = const Size(390, 844),
@@ -56,7 +56,8 @@ Future<void> pumpNoticeApp(
         retry: (_, _) => null,
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          noticeRepositoryProvider.overrideWithValue(repository),
+          if (repository != null)
+            noticeRepositoryProvider.overrideWithValue(repository),
           clockProvider.overrideWithValue(() => testNow),
           ...overrides,
         ],
