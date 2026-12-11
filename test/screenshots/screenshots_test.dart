@@ -73,29 +73,36 @@ void main() {
     double textScale = 1,
     ThemeMode themeMode = ThemeMode.light,
     String? seed,
-  }) => pumpNoticeApp(
-    tester,
-    locale: locale,
-    textScale: textScale,
-    overrides: [
-      connectivityCheckerProvider.overrideWithValue(connectivity),
-      themeModeControllerProvider.overrideWith(() => _FixedTheme(themeMode)),
-      noticeRepositoryProvider.overrideWith(
-        (ref) => createMockNoticeRepository(
-          ref,
-          loadSeed: () async =>
-              seed ?? File(mockNoticesAsset).readAsStringSync(),
-          loadDelay: const Duration(milliseconds: 600),
-          saveDelay: const Duration(milliseconds: 300),
+  }) {
+    // Tests draw shadows as hard black outlines unless this is off.
+    debugDisableShadows = false;
+    return pumpNoticeApp(
+      tester,
+      locale: locale,
+      textScale: textScale,
+      overrides: [
+        connectivityCheckerProvider.overrideWithValue(connectivity),
+        themeModeControllerProvider.overrideWith(() => _FixedTheme(themeMode)),
+        noticeRepositoryProvider.overrideWith(
+          (ref) => createMockNoticeRepository(
+            ref,
+            loadSeed: () async =>
+                seed ?? File(mockNoticesAsset).readAsStringSync(),
+            loadDelay: const Duration(milliseconds: 600),
+            saveDelay: const Duration(milliseconds: 300),
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
-  Future<void> shoot(WidgetTester tester, String name) => expectLater(
-    find.byType(MaterialApp),
-    matchesGoldenFile('../../docs/screenshots/$name.png'),
-  );
+  Future<void> shoot(WidgetTester tester, String name) async {
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../docs/screenshots/$name.png'),
+    );
+    debugDisableShadows = true;
+  }
 
   testWidgets('01 notices', (tester) async {
     await pumpReal(tester);

@@ -12,7 +12,7 @@ class AppSpacing extends ThemeExtension<AppSpacing> {
     this.lg = 16,
     this.xl = 24,
     this.xxl = 32,
-    this.radius = 14,
+    this.radius = 16,
     this.iconBox = 40,
     this.dot = 8,
   });
@@ -42,34 +42,43 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
   const NoticeColors({
     required this.unreadAccent,
     required this.iconBackground,
-    required this.cardBorder,
+    required this.cardSurface,
+    required this.cardShadows,
+    required this.readTitle,
     required this.skeleton,
     required this.errorTint,
-    required this.readOpacity,
   });
 
   /// Colour of the unread dot and the "New" label.
   final Color unreadAccent;
 
-  /// Background behind a notice's category icon.
+  /// Soft circle behind the icon of the empty and caught-up views.
   final Color iconBackground;
-  final Color cardBorder;
+
+  /// Card fill. In dark mode it is a lighter tone than the page, which is
+  /// what separates the cards (there is no shadow to do it).
+  final Color cardSurface;
+
+  /// Very light shadow under cards in light mode; empty in dark mode.
+  final List<BoxShadow> cardShadows;
+
+  /// Title colour of a read notice. Quieter than unread, but still at least
+  /// 4.5:1 against [cardSurface] (checked by a test).
+  final Color readTitle;
   final Color skeleton;
 
   /// Soft background behind the error icon.
   final Color errorTint;
 
-  /// How much read notices fade back (1 = no fade).
-  final double readOpacity;
-
   @override
-  NoticeColors copyWith({double? readOpacity}) => NoticeColors(
+  NoticeColors copyWith({Color? cardSurface}) => NoticeColors(
     unreadAccent: unreadAccent,
     iconBackground: iconBackground,
-    cardBorder: cardBorder,
+    cardSurface: cardSurface ?? this.cardSurface,
+    cardShadows: cardShadows,
+    readTitle: readTitle,
     skeleton: skeleton,
     errorTint: errorTint,
-    readOpacity: readOpacity ?? this.readOpacity,
   );
 
   @override
@@ -78,10 +87,11 @@ class NoticeColors extends ThemeExtension<NoticeColors> {
     return NoticeColors(
       unreadAccent: Color.lerp(unreadAccent, other.unreadAccent, t)!,
       iconBackground: Color.lerp(iconBackground, other.iconBackground, t)!,
-      cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
+      cardSurface: Color.lerp(cardSurface, other.cardSurface, t)!,
+      cardShadows: BoxShadow.lerpList(cardShadows, other.cardShadows, t)!,
+      readTitle: Color.lerp(readTitle, other.readTitle, t)!,
       skeleton: Color.lerp(skeleton, other.skeleton, t)!,
       errorTint: Color.lerp(errorTint, other.errorTint, t)!,
-      readOpacity: readOpacity + (other.readOpacity - readOpacity) * t,
     );
   }
 }

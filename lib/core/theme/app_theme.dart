@@ -6,6 +6,16 @@ import 'app_tokens.dart';
 abstract final class AppTheme {
   static const AppSpacing _spacing = AppSpacing();
 
+  /// Light page background: cards sit on it as soft white blocks.
+  static const Color lightPage = Color(0xFFF6F7F9);
+
+  /// Dark cards: a lighter tone of the ink page, mixed only from the palette.
+  static final Color darkCard = Color.lerp(
+    AppPalette.ink,
+    AppPalette.mist,
+    0.08,
+  )!;
+
   /// Bundled font for both scripts (Hind Siliguri, weights 400/500/700).
   static const fontFamily = 'HindSiliguri';
 
@@ -30,11 +40,19 @@ abstract final class AppTheme {
       NoticeColors(
         unreadAccent: AppPalette.teal,
         iconBackground: AppPalette.mist,
-        cardBorder: AppPalette.ink.withValues(alpha: 0.12),
+        cardSurface: Colors.white,
+        cardShadows: [
+          BoxShadow(
+            color: AppPalette.ink.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 2),
+          ),
+        ],
+        readTitle: Color.lerp(AppPalette.ink, Colors.white, 0.3)!,
         skeleton: AppPalette.ink.withValues(alpha: 0.08),
         errorTint: AppPalette.coral.withValues(alpha: 0.14),
-        readOpacity: 0.55,
       ),
+      page: lightPage,
       snackAction: Color.lerp(AppPalette.teal, Colors.white, 0.45)!,
     );
   }
@@ -62,11 +80,13 @@ abstract final class AppTheme {
       NoticeColors(
         unreadAccent: primary,
         iconBackground: AppPalette.teal.withValues(alpha: 0.22),
-        cardBorder: AppPalette.mist.withValues(alpha: 0.14),
+        cardSurface: darkCard,
+        cardShadows: const [],
+        readTitle: Color.lerp(AppPalette.mist, darkCard, 0.25)!,
         skeleton: AppPalette.mist.withValues(alpha: 0.10),
         errorTint: AppPalette.coral.withValues(alpha: 0.22),
-        readOpacity: 0.5,
       ),
+      page: AppPalette.ink,
       snackAction: AppPalette.teal,
     );
   }
@@ -75,6 +95,7 @@ abstract final class AppTheme {
     ColorScheme scheme,
     NoticeColors noticeColors, {
     required Color snackAction,
+    required Color page,
   }) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_spacing.radius),
@@ -90,10 +111,10 @@ abstract final class AppTheme {
       colorScheme: scheme,
       fontFamily: fontFamily,
       textTheme: textTheme,
-      scaffoldBackgroundColor: scheme.surface,
+      scaffoldBackgroundColor: page,
       extensions: [_spacing, noticeColors],
       appBarTheme: AppBarTheme(
-        backgroundColor: scheme.surface,
+        backgroundColor: page,
         foregroundColor: scheme.onSurface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -105,10 +126,14 @@ abstract final class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        color: scheme.surface,
+        color: noticeColors.cardSurface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: shape.copyWith(side: BorderSide(color: noticeColors.cardBorder)),
+        shape: shape,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: noticeColors.cardSurface,
+        surfaceTintColor: Colors.transparent,
       ),
       chipTheme: ChipThemeData(
         shape: stadium.copyWith(

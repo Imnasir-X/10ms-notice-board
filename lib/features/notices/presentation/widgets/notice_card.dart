@@ -5,11 +5,13 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../domain/notice.dart';
 import '../formatting/relative_time.dart';
 import 'category_style.dart';
+import 'soft_card.dart';
 
 /// One notice. Tapping it opens it in place to show the full text.
 ///
 /// Unread is shown three ways besides colour: a bold title, a dot on the
-/// icon and a "New" label. Read notices fade back unless they are open.
+/// icon and a "New" label. Read notices step back with a quieter title
+/// colour that still keeps at least 4.5:1 contrast.
 class NoticeCard extends StatelessWidget {
   const NoticeCard({
     super.key,
@@ -47,88 +49,83 @@ class NoticeCard extends StatelessWidget {
         label: '$status. $title. $meta',
         onTap: onTap,
         onTapHint: expanded ? 'a11y.closeHint'.tr() : 'a11y.openHint'.tr(),
-        child: AnimatedOpacity(
-          duration: const Duration(milliseconds: 200),
-          opacity: unread || expanded ? 1 : colors.readOpacity,
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              excludeFromSemantics: true,
-              onTap: onTap,
-              child: Padding(
-                padding: EdgeInsets.all(spacing.lg),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ExcludeSemantics(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _CategoryIcon(notice: notice),
-                          SizedBox(width: spacing.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  title,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: unread
-                                        ? FontWeight.w700
-                                        : FontWeight.w500,
-                                  ),
-                                ),
-                                SizedBox(height: spacing.xxs),
-                                Text(
-                                  meta,
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          if (unread) ...[
-                            SizedBox(width: spacing.sm),
+        child: SoftCard(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.all(spacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ExcludeSemantics(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _CategoryIcon(notice: notice),
+                      SizedBox(width: spacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              'notices.new'.tr(),
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: colors.unreadAccent,
-                                fontWeight: FontWeight.w700,
+                              title,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: unread
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: unread
+                                    ? theme.colorScheme.onSurface
+                                    : colors.readTitle,
+                              ),
+                            ),
+                            SizedBox(height: spacing.xxs),
+                            Text(
+                              meta,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
                               ),
                             ),
                           ],
-                          SizedBox(width: spacing.xs),
-                          AnimatedRotation(
-                            turns: expanded ? 0.5 : 0,
-                            duration: const Duration(milliseconds: 200),
-                            child: Icon(
-                              Icons.expand_more,
-                              color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      if (unread) ...[
+                        SizedBox(width: spacing.sm),
+                        Text(
+                          'notices.new'.tr(),
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: colors.unreadAccent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ],
+                      SizedBox(width: spacing.xs),
+                      AnimatedRotation(
+                        turns: expanded ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 200),
+                        child: Icon(
+                          Icons.expand_more,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  alignment: Alignment.topCenter,
+                  child: expanded
+                      ? Padding(
+                          padding: EdgeInsets.only(top: spacing.md),
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: Text(
+                              notice.body(language),
+                              style: theme.textTheme.bodyMedium,
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    AnimatedSize(
-                      duration: const Duration(milliseconds: 200),
-                      alignment: Alignment.topCenter,
-                      child: expanded
-                          ? Padding(
-                              padding: EdgeInsets.only(top: spacing.md),
-                              child: SizedBox(
-                                width: double.infinity,
-                                child: Text(
-                                  notice.body(language),
-                                  style: theme.textTheme.bodyMedium,
-                                ),
-                              ),
-                            )
-                          : const SizedBox(width: double.infinity),
-                    ),
-                  ],
+                        )
+                      : const SizedBox(width: double.infinity),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -155,7 +152,7 @@ class _CategoryIcon extends StatelessWidget {
           height: spacing.iconBox,
           decoration: BoxDecoration(
             color: colors.iconBackground,
-            borderRadius: BorderRadius.circular(spacing.sm),
+            borderRadius: BorderRadius.circular(spacing.md),
           ),
           child: Icon(notice.category.icon, color: scheme.primary),
         ),
@@ -169,7 +166,10 @@ class _CategoryIcon extends StatelessWidget {
               decoration: BoxDecoration(
                 color: colors.unreadAccent,
                 shape: BoxShape.circle,
-                border: Border.all(color: scheme.surface, width: spacing.xxs),
+                border: Border.all(
+                  color: colors.cardSurface,
+                  width: spacing.xxs,
+                ),
               ),
             ),
           ),
