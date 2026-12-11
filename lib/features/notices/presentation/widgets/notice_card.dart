@@ -72,7 +72,7 @@ class NoticeCard extends StatelessWidget {
                                 fontWeight: unread
                                     ? FontWeight.w700
                                     : FontWeight.w500,
-                                color: unread
+                                color: unread || expanded
                                     ? theme.colorScheme.onSurface
                                     : colors.readTitle,
                               ),
