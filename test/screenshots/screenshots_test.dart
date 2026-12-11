@@ -181,6 +181,13 @@ void main() {
     await shoot(tester, '10_settings');
   });
 
+  testWidgets('12 loading, dark', (tester) async {
+    await pumpReal(tester, themeMode: ThemeMode.dark);
+    await tester.pump(const Duration(milliseconds: 450));
+    await shoot(tester, '12_loading_dark');
+    await wait(tester);
+  });
+
   testWidgets('11 large text', (tester) async {
     await pumpReal(tester, textScale: 1.6);
     await wait(tester);
