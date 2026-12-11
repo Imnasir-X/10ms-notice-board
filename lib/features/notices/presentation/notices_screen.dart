@@ -73,7 +73,7 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
             const _MarkAllReadButton(onPressed: null),
           IconButton(
             tooltip: 'a11y.settings'.tr(),
-            icon: const Icon(Icons.tune),
+            icon: const Icon(Icons.settings_outlined),
             onPressed: () => showSettingsSheet(context),
           ),
         ],

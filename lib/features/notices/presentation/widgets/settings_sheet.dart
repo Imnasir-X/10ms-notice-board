@@ -15,8 +15,8 @@ Future<void> showSettingsSheet(BuildContext context) =>
       builder: (_) => const SettingsSheet(),
     );
 
-/// Language, theme, and the brief's debug switch for failing the next load
-/// or save once.
+/// Language, theme, and (debug builds only, see [demoToolsEnabled]) the
+/// brief's debug switch for failing the next load or save once.
 class SettingsSheet extends ConsumerWidget {
   const SettingsSheet({super.key});
 
@@ -78,39 +78,43 @@ class SettingsSheet extends ConsumerWidget {
                   .read(themeModeControllerProvider.notifier)
                   .set(selection.single),
             ),
-            heading('settings.demoTools'.tr()),
-            Text(
-              'settings.demoToolsHint'.tr(),
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            if (demoToolsEnabled) ...[
+              heading('settings.demoTools'.tr()),
+              Text(
+                'settings.demoToolsHint'.tr(),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text('demo.failNextLoad'.tr()),
-              subtitle: Text('demo.failNextLoadHint'.tr()),
-              value: failures.failNextLoad,
-              onChanged: failuresNotifier.setFailNextLoad,
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text('demo.failNextSave'.tr()),
-              subtitle: Text('demo.failNextSaveHint'.tr()),
-              value: failures.failNextSave,
-              onChanged: failuresNotifier.setFailNextSave,
-            ),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.refresh),
-                label: Text('demo.reloadNow'.tr()),
-                onPressed: () {
-                  final notices = ref.read(noticesControllerProvider.notifier);
-                  Navigator.of(context).pop();
-                  notices.reload();
-                },
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text('demo.failNextLoad'.tr()),
+                subtitle: Text('demo.failNextLoadHint'.tr()),
+                value: failures.failNextLoad,
+                onChanged: failuresNotifier.setFailNextLoad,
               ),
-            ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text('demo.failNextSave'.tr()),
+                subtitle: Text('demo.failNextSaveHint'.tr()),
+                value: failures.failNextSave,
+                onChanged: failuresNotifier.setFailNextSave,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.refresh),
+                  label: Text('demo.reloadNow'.tr()),
+                  onPressed: () {
+                    final notices = ref.read(
+                      noticesControllerProvider.notifier,
+                    );
+                    Navigator.of(context).pop();
+                    notices.reload();
+                  },
+                ),
+              ),
+            ],
           ],
         ),
       ),
