@@ -21,9 +21,11 @@ class NoticeBoardApp extends ConsumerWidget {
       locale: context.locale,
       supportedLocales: context.supportedLocales,
       localizationsDelegates: [
-        // material_ui ships its own Material localizations; the rest
-        // (widgets, cupertino, easy_localization) come from the package.
-        GlobalMaterialLocalizations.delegate,
+        // material_ui (and the cupertino_ui it builds on) ship their own
+        // localization types. easy_localization's list only covers the
+        // legacy flutter/material ones, so without these Bangla has no
+        // Material/Cupertino strings.
+        ...GlobalMaterialLocalizations.delegates,
         ...context.localizationDelegates,
       ],
     );
