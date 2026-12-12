@@ -36,7 +36,7 @@ Future<void> _loadFonts() async {
     roboto.addFont(read('$material/Roboto-$weight.ttf'));
   }
   final hind = FontLoader('HindSiliguri');
-  for (final weight in ['Regular', 'Medium', 'Bold']) {
+  for (final weight in ['Regular', 'Bold']) {
     hind.addFont(read('assets/fonts/HindSiliguri-$weight.ttf'));
   }
   await hind.load();
@@ -104,21 +104,29 @@ void main() {
     debugDisableShadows = true;
   }
 
-  testWidgets('01 notices', (tester) async {
+  // Light is the hero (01). Every list shot keeps unread cards on screen
+  // (bold title, dot, New), in light and in dark.
+  testWidgets('01 notices, light', (tester) async {
     await pumpReal(tester);
     await wait(tester);
-    await shoot(tester, '01_notices');
+    await shoot(tester, '01_notices_light');
   });
 
-  testWidgets('02 notice opened in place', (tester) async {
+  testWidgets('02 notices, dark', (tester) async {
+    await pumpReal(tester, themeMode: ThemeMode.dark);
+    await wait(tester);
+    await shoot(tester, '02_notices_dark');
+  });
+
+  testWidgets('03 notice opened in place', (tester) async {
     await pumpReal(tester);
     await wait(tester);
     await tester.tap(find.text('Exam reminder'));
     await wait(tester, 800);
-    await shoot(tester, '02_notice_opened');
+    await shoot(tester, '03_notice_opened');
   });
 
-  testWidgets('03 save failed (rollback)', (tester) async {
+  testWidgets('04 save failed (rollback)', (tester) async {
     await pumpReal(tester);
     await wait(tester);
     final container = ProviderScope.containerOf(
@@ -127,71 +135,117 @@ void main() {
     container.read(demoFailuresProvider.notifier).setFailNextSave(true);
     await tester.tap(find.text('Exam reminder'));
     await wait(tester, 900);
-    await shoot(tester, '03_save_failed_rollback');
+    await shoot(tester, '04_save_failed_rollback');
   });
 
-  testWidgets('04 loading', (tester) async {
+  testWidgets('05 loading', (tester) async {
     await pumpReal(tester);
     await tester.pump(const Duration(milliseconds: 100));
-    await shoot(tester, '04_loading');
+    await shoot(tester, '05_loading');
     await wait(tester);
   });
 
-  testWidgets('05 empty', (tester) async {
+  testWidgets('06 loading, dark', (tester) async {
+    await pumpReal(tester, themeMode: ThemeMode.dark);
+    await tester.pump(const Duration(milliseconds: 450));
+    await shoot(tester, '06_loading_dark');
+    await wait(tester);
+  });
+
+  testWidgets('07 empty', (tester) async {
     await pumpReal(tester, seed: '{"notices": []}');
     await wait(tester);
-    await shoot(tester, '05_empty');
+    await shoot(tester, '07_empty');
   });
 
-  testWidgets('06 error (offline)', (tester) async {
+  testWidgets('08 error (offline)', (tester) async {
     connectivity.online = false;
     await pumpReal(tester);
     await wait(tester);
-    await shoot(tester, '06_error_offline');
+    await shoot(tester, '08_error_offline');
   });
 
-  testWidgets('07 unread filter, all caught up', (tester) async {
+  testWidgets('09 unread filter, all caught up', (tester) async {
     await pumpReal(tester);
     await wait(tester);
     await tester.tap(find.text('Unread'));
     await tester.tap(find.text('Mark all read'));
     await wait(tester, 900);
-    await shoot(tester, '07_unread_all_caught_up');
+    await shoot(tester, '09_all_caught_up');
   });
 
-  testWidgets('08 Bangla', (tester) async {
-    await pumpReal(tester, locale: const Locale('bn'));
-    await wait(tester);
-    await shoot(tester, '08_bangla');
-  });
-
-  testWidgets('09 dark mode', (tester) async {
-    await pumpReal(tester, themeMode: ThemeMode.dark);
-    await wait(tester);
-    await tester.tap(find.text('Exam reminder'));
-    await wait(tester, 800);
-    await shoot(tester, '09_dark');
-  });
-
-  testWidgets('10 settings and demo tools', (tester) async {
+  testWidgets('10 settings with demo tools', (tester) async {
     await pumpReal(tester);
     await wait(tester);
     await tester.tap(find.byTooltip('Settings'));
     await wait(tester, 800);
-    await shoot(tester, '10_settings');
+    await shoot(tester, '10_settings_demo_tools');
   });
 
-  testWidgets('12 loading, dark', (tester) async {
-    await pumpReal(tester, themeMode: ThemeMode.dark);
-    await tester.pump(const Duration(milliseconds: 450));
-    await shoot(tester, '12_loading_dark');
+  testWidgets('11 Bangla', (tester) async {
+    await pumpReal(tester, locale: const Locale('bn'));
     await wait(tester);
+    await shoot(tester, '11_bangla');
   });
 
-  testWidgets('11 large text', (tester) async {
+  testWidgets('12 Bangla, notice opened, dark', (tester) async {
+    await pumpReal(
+      tester,
+      locale: const Locale('bn'),
+      themeMode: ThemeMode.dark,
+    );
+    await wait(tester);
+    await tester.tap(find.text('পরীক্ষার অনুস্মারক'));
+    await wait(tester, 800);
+    await shoot(tester, '12_bangla_opened_dark');
+  });
+
+  testWidgets('13 large text', (tester) async {
     await pumpReal(tester, textScale: 1.6);
     await wait(tester);
-    await shoot(tester, '11_large_text');
+    await shoot(tester, '13_large_text');
+  });
+
+  testWidgets('14 filter groups: All and Exams both on', (tester) async {
+    await pumpReal(tester);
+    await wait(tester);
+    await tester.tap(find.text('Exams'));
+    await wait(tester, 600);
+    await shoot(tester, '14_filter_groups');
+  });
+
+  // Not for the README: Bangla digits up close (৬ vs ১ in Hind Siliguri).
+  // Written to build/, which is git-ignored.
+  testWidgets('digits check', (tester) async {
+    await pumpReal(tester, locale: const Locale('bn'));
+    await wait(tester);
+    await tester.tap(find.text('পরীক্ষার অনুস্মারক'));
+    await wait(tester, 800);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../build/digits/digits_bn_light.png'),
+    );
+    debugDisableShadows = true;
+  });
+
+  testWidgets('digits check, assignment', (tester) async {
+    await pumpReal(tester, locale: const Locale('bn'));
+    await wait(tester);
+    final assignment = find.text('রবিবারের মধ্যে অ্যাসাইনমেন্ট জমা দাও');
+    await tester.dragUntilVisible(
+      assignment,
+      find.byType(CustomScrollView),
+      const Offset(0, -300),
+    );
+    await tester.tap(assignment);
+    await wait(tester, 800);
+    await tester.ensureVisible(assignment);
+    await wait(tester, 400);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../build/digits/digits_bn_assignment.png'),
+    );
+    debugDisableShadows = true;
   });
 }
 

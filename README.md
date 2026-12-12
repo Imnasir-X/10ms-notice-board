@@ -9,17 +9,21 @@ A calm, single-screen notice board for the **10 Minute School – Junior Product
 
 Rendered by `test/screenshots/screenshots_test.dart` on a 390×844 viewport with the real fonts and mock data.
 
-| Notices | Opened in place | Save failed (rollback) | Loading |
+| Notices (light) | Notices (dark) | Opened in place | Save failed (rollback) |
 |---|---|---|---|
-| ![](docs/screenshots/01_notices.png) | ![](docs/screenshots/02_notice_opened.png) | ![](docs/screenshots/03_save_failed_rollback.png) | ![](docs/screenshots/04_loading.png) |
+| ![](docs/screenshots/01_notices_light.png) | ![](docs/screenshots/02_notices_dark.png) | ![](docs/screenshots/03_notice_opened.png) | ![](docs/screenshots/04_save_failed_rollback.png) |
 
-| Empty | Error (offline) | Unread: all caught up | বাংলা |
+| Loading | Loading (dark) | Empty | Error (offline) |
 |---|---|---|---|
-| ![](docs/screenshots/05_empty.png) | ![](docs/screenshots/06_error_offline.png) | ![](docs/screenshots/07_unread_all_caught_up.png) | ![](docs/screenshots/08_bangla.png) |
+| ![](docs/screenshots/05_loading.png) | ![](docs/screenshots/06_loading_dark.png) | ![](docs/screenshots/07_empty.png) | ![](docs/screenshots/08_error_offline.png) |
 
-| Dark | Loading (dark) | Settings (debug build) | Large text (1.6×) |
+| Unread: all caught up | Settings with demo tools | বাংলা | বাংলা, opened (dark) |
 |---|---|---|---|
-| ![](docs/screenshots/09_dark.png) | ![](docs/screenshots/12_loading_dark.png) | ![](docs/screenshots/10_settings.png) | ![](docs/screenshots/11_large_text.png) |
+| ![](docs/screenshots/09_all_caught_up.png) | ![](docs/screenshots/10_settings_demo_tools.png) | ![](docs/screenshots/11_bangla.png) | ![](docs/screenshots/12_bangla_opened_dark.png) |
+
+| Large text (1.6×) | Filters: Show + Category |
+|---|---|
+| ![](docs/screenshots/13_large_text.png) | ![](docs/screenshots/14_filter_groups.png) |
 
 Phone recording: coming (screenshots on one Android phone plus a 30-second screen recording).
 
@@ -38,26 +42,26 @@ Same checks as CI:
 ```bash
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze          # No issues found
-flutter test             # 67 tests; the screenshot renderer is skipped unless SCREENSHOTS=1
+flutter test             # 74 tests; the screenshot renderer is skipped unless SCREENSHOTS=1
 ```
 
 ## How to see each state
 
-The **demo tools** (fail the next load or save once, then switch off) appear in Settings only in a debug build (`flutter run`) or a build made with `--dart-define=DEMO_TOOLS=true`, for example `flutter run --release --dart-define=DEMO_TOOLS=true`. A normal release APK hides them. Nothing in the app fails at random.
+The release APK has Demo tools on so reviewers can trigger the save rollback and other states from Settings. CI builds it with `--dart-define=DEMO_TOOLS=true`. The demo tools (fail the next load or save once, then switch off) also appear in any debug build (`flutter run`). A plain `flutter build apk --release` hides them. Nothing in the app fails at random.
 
 | State | How to trigger it |
 |---|---|
 | **Loading (skeletons)** | Every load takes 5 s: on app start, after Try again, or Settings → **Reload now**. |
 | **Empty** | In `lib/features/notices/data/mock/mock_notice_api.dart`, comment out the line marked `EMPTY STATE` (`'notices': selected,`), then hot restart. |
-| **Error + Retry** | Turn on airplane mode and start the app (or **Reload now**), then turn it off and tap **Try again**. In a debug build, **Make the next load fail** → **Reload now** shows the server-error version. |
-| **Save failed (rollback)** | Debug build: **Make the next save fail**, then open an unread notice. It goes back to unread and the snackbar offers **Retry**. Mark all read rolls back the same way. Saves made offline also roll back, in any build. |
+| **Error + Retry** | Settings → **Make the next load fail** → **Reload now** shows the server-error version. Or turn on airplane mode and start the app (or **Reload now**), then turn it off and tap **Try again**. |
+| **Save failed (rollback)** | Settings → **Make the next save fail**, then open an unread notice. It goes back to unread and the snackbar offers **Retry**. Mark all read rolls back the same way. Saves made offline also roll back, in any build. |
 | **Badge countdown** | Tap an unread notice: it expands, loses **New** and its dot, and the badge drops before the 0.5 s save returns. |
-| **All caught up** | Tap **Unread**, then **Mark all read**. |
+| **All caught up** | Tap **Unread**, then **Mark all read**. **Show all notices** switches back to All. |
 | **Read state survives a restart** | Open a notice, kill the app, open it again. |
 
 ## Stack and structure
 
-Flutter 3.50.3 · Dart 3.14 · flutter_riverpod 3 + riverpod_generator · go_router · dio (mock interceptor) · freezed + json_serializable · easy_localization (বাংলা + English) · shared_preferences · connectivity_plus. One font, Hind Siliguri (OFL, weights 400/500/700), for both scripts.
+Flutter 3.50.3 · Dart 3.14 · flutter_riverpod 3 + riverpod_generator · go_router · dio (mock interceptor) · freezed + json_serializable · easy_localization (বাংলা + English) · shared_preferences · connectivity_plus. One font, Hind Siliguri (OFL, Regular 400 and Bold 700), for both scripts. Medium (500) is left out because it draws the Bangla digit ১ as a broken stroke.
 
 `features/notices/{domain,data,presentation}`; the screen never imports `data/` (checked by `test/architecture_test.dart`). Requests go **screen → NoticesController → NoticeRepository → NoticeRepositoryImpl → Dio → MockNoticeApi**, an interceptor that answers the four calls from `assets/mock/notices.json` and keeps read flags in memory. Before answering it checks connectivity, so offline becomes a `NoticeOfflineFailure`; the UI only ever shows friendly text, never a raw error.
 
@@ -76,7 +80,9 @@ Flutter 3.50.3 · Dart 3.14 · flutter_riverpod 3 + riverpod_generator · go_rou
 - **Unread filter on the device**, so switching chips doesn't cost another 5 s load. `GET /notices?filter=unread` is still implemented and tested.
 - **Dependency inversion.** `noticeRepositoryProvider` lives in `domain/` and throws until `main.dart` binds it to the mock; tests bind a fake.
 - **No automatic retries** (`ProviderScope(retry: …)` returns null): a failed load waits for the student's Try again.
-- **Accessibility.** Unread is shown by bold title, dot and **New** label, not colour alone; read titles keep ≥ 4.5:1 contrast (tested). Cards are single screen-reader nodes, and layouts survive 2× text.
+- **Two filter groups, two looks.** *Show* (All / Unread) uses solid chips and one is always on; *Category* uses outlined chips with the category icon and can be cleared. A divider sits between them, and screen readers hear each group's name, so "All" and "Exams" both being on reads as two choices, not a bug.
+- **Bangla in the তুমি voice.** UI text and the 7 added notices speak to the student informally (জমা দাও, দেখে নিও). The 5 brief notices are kept byte-for-byte, so two of them stay formal (থাকুন, করুন).
+- **Accessibility.** Unread is shown by bold title, dot and **New** label, not colour alone; read titles and the grey meta line ("Yesterday · General") keep ≥ 4.5:1 contrast in light and dark (tested). Cards are single screen-reader nodes, and layouts survive 2× text.
 
 ### Two things in the brief that contradict each other
 
@@ -104,6 +110,6 @@ SCREENSHOTS=1 TZ=Asia/Dhaka FLUTTER_ROOT="$(dirname "$(dirname "$(which flutter)
   flutter test test/screenshots --update-goldens
 ```
 
-CI (`.github/workflows/ci.yml`) checks generated code, format, analyze and tests, then builds a release APK (debug-signed demo build) and attaches it to the GitHub Release on `v*` tags.
+CI (`.github/workflows/ci.yml`) checks generated code, format, analyze and tests, then builds a release APK (debug-signed demo build, Demo tools on) and attaches it to the GitHub Release on `v*` tags.
 
 All data is fictional.
