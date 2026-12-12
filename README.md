@@ -25,7 +25,19 @@ Rendered by `test/screenshots/screenshots_test.dart` on a 390×844 viewport with
 |---|---|
 | ![](docs/screenshots/13_large_text.png) | ![](docs/screenshots/14_filter_groups.png) |
 
-Phone recording: coming (screenshots on one Android phone plus a 30-second screen recording).
+## On a real phone
+
+Recorded on one Android phone with the release APK (v1.2.0).
+
+**30-second screen recording:** [docs/phone/notice101_demo_30s.mp4](docs/phone/notice101_demo_30s.mp4) (captioned: loading, unread badges, tap to read, category filters, reload skeleton, English, light and dark themes)
+
+| বাংলা, unread | বাংলা, opened | Exams filter | Settings (বাংলা) | Loading skeleton |
+|---|---|---|---|---|
+| ![](docs/phone/01_bangla_unread.png) | ![](docs/phone/02_bangla_opened.png) | ![](docs/phone/03_exams_filter.png) | ![](docs/phone/04_settings_bangla.png) | ![](docs/phone/05_loading_skeleton.png) |
+
+| Settings (English, light) | Classes filter | English, dark | All caught up (বাংলা) | Unread + Exams, caught up |
+|---|---|---|---|---|
+| ![](docs/phone/06_settings_english_light.png) | ![](docs/phone/07_english_filter.png) | ![](docs/phone/08_english_dark.png) | ![](docs/phone/09_all_caught_up_bangla.png) | ![](docs/phone/10_unread_caught_up_english.png) |
 
 ## Run it
 
