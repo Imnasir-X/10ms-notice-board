@@ -66,7 +66,10 @@ jobs:
       - run: flutter pub get
 
       # Signed with the debug key: fine for a demo build, not for the store.
-      - run: flutter build apk --release
+      # DEMO_TOOLS=true keeps the Settings switches (fail the next load or
+      # save) so reviewers can trigger every state. A plain
+      # `flutter build apk --release` hides them.
+      - run: flutter build apk --release --dart-define=DEMO_TOOLS=true
 
       - name: Rename APK
         run: cp build/app/outputs/flutter-apk/app-release.apk notice-101.apk
