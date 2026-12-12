@@ -115,9 +115,9 @@ class MessageView extends StatelessWidget {
             Text(
               hint,
               textAlign: TextAlign.center,
+              // Plain text, not teal: only buttons use the link colour.
               style: theme.textTheme.labelLarge?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w700,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
           ],

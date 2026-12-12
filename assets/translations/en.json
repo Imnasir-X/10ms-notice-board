@@ -32,7 +32,8 @@
     },
     "caughtUp": {
       "title": "You're all caught up!",
-      "body": "You've read every notice. Nice work!"
+      "body": "You've read every notice. Nice work!",
+      "showAll": "Show all notices"
     },
     "category": {
       "title": "Nothing here yet",

@@ -280,6 +280,37 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('caught-up view offers a real button back to All', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    await tester.tap(find.text('Unread'));
+    await tester.tap(find.text('Mark all read'));
+    await settle(tester);
+    expect(find.text("You're all caught up!"), findsOneWidget);
+    expect(find.text('Check back after class'), findsNothing);
+
+    final showAll = find.byKey(const ValueKey('caught-up-show-all'));
+    expect(
+      find.descendant(of: showAll, matching: find.text('Show all notices')),
+      findsOneWidget,
+    );
+    await tester.tap(showAll);
+    await settle(tester);
+
+    expect(find.text("You're all caught up!"), findsNothing);
+    expect(card('n1'), findsOneWidget);
+    expect(card('n3'), findsOneWidget);
+    expect(
+      tester
+          .widget<ChoiceChip>(find.byKey(const ValueKey('filter-read-all')))
+          .selected,
+      isTrue,
+    );
+  });
+
   testWidgets('category chips filter the list', (tester) async {
     await pumpNoticeApp(tester, repository: repository);
     await settle(tester);

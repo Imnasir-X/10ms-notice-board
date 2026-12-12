@@ -208,8 +208,14 @@ class _NoticeList extends ConsumerWidget {
                     illustration: IllustrationKind.caughtUp,
                     title: 'empty.caughtUp.title'.tr(),
                     body: 'empty.caughtUp.body'.tr(),
-                    hint: 'empty.hint'.tr(),
                     scrollable: false,
+                    // A real action, so the teal text is a button.
+                    action: TextButton.icon(
+                      key: const ValueKey('caught-up-show-all'),
+                      onPressed: () => filterController.setRead(ReadFilter.all),
+                      icon: const Icon(Icons.list_alt),
+                      label: Text('empty.caughtUp.showAll'.tr()),
+                    ),
                   )
                 : MessageView(
                     icon: Icons.inbox_outlined,
