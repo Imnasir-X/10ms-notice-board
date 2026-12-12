@@ -10,7 +10,9 @@
   "filter": {
     "label": "Filter notices",
     "all": "All",
-    "unread": "Unread"
+    "unread": "Unread",
+    "showGroup": "Show",
+    "categoryGroup": "Category"
   },
   "category": {
     "classes": "Classes",

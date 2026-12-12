@@ -10,7 +10,9 @@
   "filter": {
     "label": "নোটিশ ফিল্টার",
     "all": "সব",
-    "unread": "অপঠিত"
+    "unread": "অপঠিত",
+    "showGroup": "দেখাও",
+    "categoryGroup": "বিভাগ"
   },
   "category": {
     "classes": "ক্লাস",

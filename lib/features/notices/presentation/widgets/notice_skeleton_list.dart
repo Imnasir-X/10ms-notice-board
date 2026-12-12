@@ -2,14 +2,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_tokens.dart';
-import 'category_style.dart';
 import 'notice_filter_bar.dart';
 import 'soft_card.dart';
 
 /// Placeholders shown while notices load (5 s in the mock).
 ///
-/// It is built from the same pieces as the real screen: the chip row uses
-/// real chips with hidden labels, and each card uses [SoftCard] with bars as
+/// It is built from the same pieces as the real screen: the chip row is the
+/// real [NoticeFilterBar] with hidden labels, and each card uses [SoftCard] with bars as
 /// tall as the real title and meta lines. So nothing moves when the data
 /// arrives, at any text size.
 class NoticeSkeletonList extends StatefulWidget {
@@ -52,12 +51,6 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
     context.locale; // rebuild the label on language change
     final spacing = context.spacing;
     final base = context.noticeColors.skeleton;
-    final chipLabels = [
-      'filter.all'.tr(),
-      'filter.unread'.tr(),
-      for (final category in NoticeFilterBar.chipOrder) category.label,
-    ];
-
     return Semantics(
       label: 'a11y.loading'.tr(),
       liveRegion: true,
@@ -72,18 +65,9 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
                 SliverPadding(
                   padding: EdgeInsets.only(top: spacing.xs, bottom: spacing.md),
                   sliver: SliverToBoxAdapter(
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      physics: const NeverScrollableScrollPhysics(),
+                    child: NoticeFilterBar.placeholder(
+                      color: color,
                       padding: EdgeInsets.symmetric(horizontal: spacing.lg),
-                      child: Row(
-                        children: [
-                          for (final (i, label) in chipLabels.indexed) ...[
-                            if (i > 0) SizedBox(width: spacing.sm),
-                            _SkeletonChip(label: label, color: color),
-                          ],
-                        ],
-                      ),
                     ),
                   ),
                 ),
@@ -105,22 +89,6 @@ class _NoticeSkeletonListState extends State<NoticeSkeletonList>
       ),
     );
   }
-}
-
-/// A real chip with its label hidden, so it has exactly the real size.
-class _SkeletonChip extends StatelessWidget {
-  const _SkeletonChip({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) => ChoiceChip(
-    label: Text(label, style: const TextStyle(color: Colors.transparent)),
-    selected: false,
-    onSelected: null,
-    disabledColor: color,
-  );
 }
 
 /// Same padding, icon tile and line heights as a closed notice card.

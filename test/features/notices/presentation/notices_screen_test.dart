@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:notice_board/features/notices/domain/notice_category.dart';
 import 'package:notice_board/features/notices/domain/notice_failure.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_card.dart';
+import 'package:notice_board/features/notices/presentation/widgets/notice_filter_bar.dart';
 import 'package:notice_board/features/notices/presentation/widgets/notice_skeleton_list.dart';
 import 'package:notice_board/features/notices/presentation/widgets/soft_card.dart';
 
@@ -231,11 +232,59 @@ void main() {
     expect(find.text("You're all caught up!"), findsOneWidget);
   });
 
+  testWidgets('Show and Category are two visibly different chip groups', (
+    tester,
+  ) async {
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    final all = find.byKey(const ValueKey('filter-read-all'));
+    final exams = find.byKey(const ValueKey('filter-category-exams'));
+    final divider = find.byKey(NoticeFilterBar.dividerKey);
+    await tester.tap(exams);
+    await settle(tester);
+
+    // Both groups have one choice on at the same time.
+    expect(tester.widget<ChoiceChip>(all).selected, isTrue);
+    expect(tester.widget<FilterChip>(exams).selected, isTrue);
+
+    // A divider sits between the groups.
+    expect(divider, findsOneWidget);
+    final unread = find.byKey(const ValueKey('filter-read-unread'));
+    expect(
+      tester.getRect(divider).left,
+      greaterThan(tester.getRect(unread).right),
+    );
+    expect(tester.getRect(divider).right, lessThan(tester.getRect(exams).left));
+
+    // Show chips are solid; category chips are outlined with an icon, and
+    // even when on they never take the solid fill.
+    final scheme = Theme.of(tester.element(all)).colorScheme;
+    final status = tester.widget<ChoiceChip>(all);
+    final category = tester.widget<FilterChip>(exams);
+    expect(status.side, isNull, reason: 'theme: no outline');
+    expect(category.side?.style, BorderStyle.solid);
+    expect(category.side?.color, scheme.primary);
+    expect(category.avatar, isA<Icon>());
+    expect(category.selectedColor, isNot(scheme.primary));
+    expect(category.selectedColor, scheme.primaryContainer);
+  });
+
+  testWidgets('screen readers hear the two groups by name', (tester) async {
+    final handle = tester.ensureSemantics();
+    await pumpNoticeApp(tester, repository: repository);
+    await settle(tester);
+
+    expect(find.bySemanticsLabel('Show'), findsOneWidget);
+    expect(find.bySemanticsLabel('Category'), findsOneWidget);
+    handle.dispose();
+  });
+
   testWidgets('category chips filter the list', (tester) async {
     await pumpNoticeApp(tester, repository: repository);
     await settle(tester);
 
-    final classes = find.widgetWithText(ChoiceChip, 'Classes');
+    final classes = find.widgetWithText(FilterChip, 'Classes');
     await tester.ensureVisible(classes);
     await settle(tester);
     await tester.tap(classes);
@@ -260,11 +309,14 @@ void main() {
     );
     await settle(tester);
 
-    final chips = find.byType(ChoiceChip);
-    expect(chips, findsNWidgets(5));
+    expect(find.byType(ChoiceChip), findsNWidgets(2));
+    expect(find.byType(FilterChip), findsNWidgets(3));
     final tops = {
-      for (final element in chips.evaluate())
-        tester.getTopLeft(find.byWidget(element.widget)).dy,
+      for (final element in [
+        ...find.byType(ChoiceChip).evaluate(),
+        ...find.byType(FilterChip).evaluate(),
+      ])
+        tester.getCenter(find.byWidget(element.widget)).dy,
     };
     expect(tops, hasLength(1), reason: 'no chip wraps to a second row');
 
@@ -273,7 +325,10 @@ void main() {
       const Offset(-300, 0),
     );
     await settle(tester);
-    await tester.tap(find.widgetWithText(ChoiceChip, 'সাধারণ'));
+    final general = find.widgetWithText(FilterChip, 'সাধারণ');
+    await tester.ensureVisible(general);
+    await settle(tester);
+    await tester.tap(general);
     await settle(tester);
     expect(card('n3'), findsOneWidget);
     expect(card('n1'), findsNothing);
