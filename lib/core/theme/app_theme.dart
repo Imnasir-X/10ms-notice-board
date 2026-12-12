@@ -33,6 +33,9 @@ abstract final class AppTheme {
           onPrimaryContainer: AppPalette.ink,
           surface: Colors.white,
           onSurface: AppPalette.ink,
+          // Meta lines ("Yesterday · General") and secondary text: ~6:1
+          // on white cards, well above 4.5:1 (checked by a test).
+          onSurfaceVariant: Color.lerp(AppPalette.ink, Colors.white, 0.3),
           error: AppPalette.coral,
           inverseSurface: AppPalette.ink,
           onInverseSurface: AppPalette.mist,
@@ -87,6 +90,9 @@ abstract final class AppTheme {
           onPrimaryContainer: AppPalette.mist,
           surface: AppPalette.ink,
           onSurface: AppPalette.mist,
+          // Meta and secondary text on dark cards: ~7.9:1, so it never
+          // looks faint (checked by a test).
+          onSurfaceVariant: Color.lerp(AppPalette.mist, darkCard, 0.2),
           error: AppPalette.coral,
           inverseSurface: AppPalette.mist,
           onInverseSurface: AppPalette.ink,
