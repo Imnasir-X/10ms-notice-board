@@ -55,8 +55,8 @@
       "category": "classes",
       "title_en": "Live class time changed",
       "title_bn": "লাইভ ক্লাসের সময় বদলেছে",
-      "body_en": "Saturday's Physics live class on Newton's laws now starts at 8:30 PM instead of 8 PM. The join link stays the same.",
-      "body_bn": "শনিবারের নিউটনের সূত্রের ফিজিক্স লাইভ ক্লাস রাত ৮টার বদলে ৮:৩০-এ শুরু হবে। জয়েন লিংক একই থাকবে।",
+      "body_en": "Saturday's Physics live class on Newton's laws now starts at 8:30 PM instead of 8 PM. Join with the same link as before.",
+      "body_bn": "শনিবারের নিউটনের সূত্রের ফিজিক্স লাইভ ক্লাস রাত ৮টার বদলে ৮:৩০-এ শুরু হবে। আগের লিংক দিয়েই জয়েন করো।",
       "published_at": "2026-12-10T18:20:00+06:00",
       "is_read": false
     },
@@ -65,8 +65,8 @@
       "category": "exams",
       "title_en": "Mock exam this Friday",
       "title_bn": "এই শুক্রবার মক এক্সাম",
-      "body_en": "SSC Weekly Mock Exam 4 (Physics and Chemistry) opens on Friday at 9 PM. You get 40 minutes for 30 MCQs, and solutions unlock right after.",
-      "body_bn": "এসএসসি সাপ্তাহিক মক এক্সাম ৪ (পদার্থবিজ্ঞান ও রসায়ন) শুক্রবার রাত ৯টায় শুরু হবে। ৩০টি এমসিকিউর জন্য সময় ৪০ মিনিট, শেষ হলেই সমাধান দেখা যাবে।",
+      "body_en": "SSC Weekly Mock Exam 4 (Physics and Chemistry) opens on Friday at 9 PM. You get 40 minutes for 30 MCQs; check the solutions right after.",
+      "body_bn": "এসএসসি সাপ্তাহিক মক এক্সাম ৪ (পদার্থবিজ্ঞান ও রসায়ন) শুক্রবার রাত ৯টায় শুরু হবে। ৩০টি এমসিকিউর জন্য সময় পাবে ৪০ মিনিট, শেষ হলেই সমাধান দেখে নিও।",
       "published_at": "2026-12-09T10:00:00+06:00",
       "is_read": false
     },
@@ -75,8 +75,8 @@
       "category": "general",
       "title_en": "Bonus content: formula sheets",
       "title_bn": "বোনাস কনটেন্ট: সূত্রের শিট",
-      "body_en": "New one-page formula sheets for Physics, Chemistry and Higher Math are in the Resources tab of your course.",
-      "body_bn": "পদার্থবিজ্ঞান, রসায়ন ও উচ্চতর গণিতের এক পাতার নতুন সূত্রের শিট তোমার কোর্সের রিসোর্স ট্যাবে যোগ হয়েছে।",
+      "body_en": "New one-page formula sheets for Physics, Chemistry and Higher Math are in the Resources tab of your course. Take a look.",
+      "body_bn": "পদার্থবিজ্ঞান, রসায়ন ও উচ্চতর গণিতের এক পাতার নতুন সূত্রের শিট তোমার কোর্সের রিসোর্স ট্যাবে যোগ হয়েছে, দেখে নিও।",
       "published_at": "2026-12-06T09:00:00+06:00",
       "is_read": true
     },
@@ -85,8 +85,8 @@
       "category": "classes",
       "title_en": "Assignment due Sunday",
       "title_bn": "রবিবারের মধ্যে অ্যাসাইনমেন্ট জমা দাও",
-      "body_en": "Submit the Chemistry chapter 3 assignment by Sunday at 11:59 PM from the class page. Late submissions are not marked.",
-      "body_bn": "রসায়ন তৃতীয় অধ্যায়ের অ্যাসাইনমেন্ট রবিবার রাত ১১:৫৯-এর মধ্যে ক্লাস পেজ থেকে জমা দাও। দেরিতে জমা দিলে নম্বর দেওয়া হবে না।",
+      "body_en": "Submit the Chemistry chapter 3 assignment by Sunday at 11:59 PM from the class page. Late submissions get no marks.",
+      "body_bn": "রসায়ন তৃতীয় অধ্যায়ের অ্যাসাইনমেন্ট রবিবার রাত ১১:৫৯-এর মধ্যে ক্লাস পেজ থেকে জমা দাও। দেরিতে জমা দিলে নম্বর পাবে না।",
       "published_at": "2026-12-08T15:45:00+06:00",
       "is_read": false
     },
@@ -96,7 +96,7 @@
       "title_en": "Mock exam results are out",
       "title_bn": "মক এক্সামের ফলাফল প্রকাশিত",
       "body_en": "Results for Weekly Mock Exam 3 are published. See your score, rank and the solution video in the Exams section.",
-      "body_bn": "সাপ্তাহিক মক এক্সাম ৩-এর ফলাফল প্রকাশিত হয়েছে। পরীক্ষা অংশে তোমার স্কোর, র‍্যাংক ও সমাধানের ভিডিও দেখো।",
+      "body_bn": "সাপ্তাহিক মক এক্সাম ৩-এর ফলাফল প্রকাশিত হয়েছে। পরীক্ষা অংশে তোমার স্কোর, র‍্যাংক ও সমাধানের ভিডিও দেখে নাও।",
       "published_at": "2026-12-07T20:10:00+06:00",
       "is_read": true
     },
@@ -105,8 +105,8 @@
       "category": "general",
       "title_en": "Doubt-solving session on Thursday",
       "title_bn": "বৃহস্পতিবার ডাউট সলভিং সেশন",
-      "body_en": "Bring your Higher Math questions to Thursday's live doubt-solving session at 7 PM. Post them in the comments beforehand to get them answered first.",
-      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৭টার লাইভ ডাউট সলভিং সেশনে উচ্চতর গণিতের প্রশ্ন নিয়ে এসো। আগে থেকে কমেন্টে লিখে রাখলে সেগুলোর উত্তর আগে দেওয়া হবে।",
+      "body_en": "Bring your Higher Math questions to Thursday's live doubt-solving session at 7 PM. Post them in the comments beforehand and they get answered first.",
+      "body_bn": "বৃহস্পতিবার সন্ধ্যা ৭টার লাইভ ডাউট সলভিং সেশনে উচ্চতর গণিতের প্রশ্ন নিয়ে এসো। আগে থেকে কমেন্টে লিখে রাখো, তাহলে সেগুলোর উত্তর আগে পাবে।",
       "published_at": "2026-12-04T12:00:00+06:00",
       "is_read": true
     },
@@ -115,8 +115,8 @@
       "category": "general",
       "title_en": "Study plan for the winter break",
       "title_bn": "শীতের ছুটির পড়ার পরিকল্পনা",
-      "body_en": "A 7-day revision plan for the winter break is now on your dashboard. Recorded classes stay open all week.",
-      "body_bn": "শীতের ছুটির জন্য ৭ দিনের রিভিশন প্ল্যান এখন তোমার ড্যাশবোর্ডে। পুরো সপ্তাহ রেকর্ড করা ক্লাস দেখা যাবে।",
+      "body_en": "A 7-day revision plan for the winter break is now on your dashboard. Take a look. You can also watch the recorded classes all week.",
+      "body_bn": "শীতের ছুটির জন্য ৭ দিনের রিভিশন প্ল্যান এখন তোমার ড্যাশবোর্ডে, দেখে নিও। পুরো সপ্তাহ রেকর্ড করা ক্লাসগুলোও দেখতে পারবে।",
       "published_at": "2026-12-02T11:00:00+06:00",
       "is_read": false
     }
