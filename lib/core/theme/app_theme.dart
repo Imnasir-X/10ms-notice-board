@@ -16,7 +16,9 @@ abstract final class AppTheme {
     0.08,
   )!;
 
-  /// Bundled font for both scripts (Hind Siliguri, weights 400/500/700).
+  /// Bundled font for both scripts (Hind Siliguri, weights 400 and 700).
+  /// Medium (500) is left out on purpose: its Bangla digit ১ is drawn as a
+  /// broken stroke, so any w500 text falls back to Regular.
   static const fontFamily = 'HindSiliguri';
 
   static ThemeData light() {
@@ -199,7 +201,9 @@ abstract final class AppTheme {
   }
 
   /// Slightly larger titles, and bold headings so Bangla reads clearly.
-  /// Only the bundled weights (400/500/700) are used.
+  /// Body and meta are a step above Material's defaults (15 and 13) with
+  /// more line height, so Bangla digits (১০, ১১:৫৯) stay clear at small
+  /// sizes. Only the bundled weights (400 and 700) are used.
   static TextTheme _sized(TextTheme base) => base.copyWith(
     titleLarge: base.titleLarge?.copyWith(
       fontSize: 24,
@@ -213,6 +217,10 @@ abstract final class AppTheme {
       fontSize: 15,
       fontWeight: FontWeight.w700,
     ),
-    labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w500),
+    bodyMedium: base.bodyMedium?.copyWith(fontSize: 15, height: 1.5),
+    bodySmall: base.bodySmall?.copyWith(fontSize: 13, height: 1.4),
+    labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w400),
+    labelMedium: base.labelMedium?.copyWith(fontWeight: FontWeight.w400),
+    labelSmall: base.labelSmall?.copyWith(fontWeight: FontWeight.w400),
   );
 }

@@ -71,7 +71,7 @@ class NoticeCard extends StatelessWidget {
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: unread
                                     ? FontWeight.w700
-                                    : FontWeight.w500,
+                                    : FontWeight.w400,
                                 color: unread || expanded
                                     ? theme.colorScheme.onSurface
                                     : colors.readTitle,

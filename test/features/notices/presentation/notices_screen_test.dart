@@ -72,7 +72,13 @@ void main() {
       chipRow,
       reason: 'no layout jump when data arrives',
     );
-    expect(tester.getRect(find.byType(SoftCard).first), skeletonCard);
+    // The first card starts exactly where its placeholder did. Heights
+    // match too wherever title and meta are one line each, as on n3 (the
+    // test font is wide enough that the first card's meta wraps).
+    final firstCard = tester.getRect(find.byType(SoftCard).first);
+    expect(firstCard.topLeft, skeletonCard.topLeft);
+    expect(firstCard.width, skeletonCard.width);
+    expect(tester.getSize(card('n3')).height, skeletonCard.height);
     expect(find.text('Title n1'), findsOneWidget);
     expect(find.text('2 h ago · Exams'), findsOneWidget);
     expect(find.text('Yesterday · Classes'), findsOneWidget);
